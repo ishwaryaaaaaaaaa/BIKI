@@ -49,16 +49,27 @@
 
 ## 📸 Screens
 
-<table>
-<tr>
-<td width="50%" align="center"><img src="docs/screenshots/welcome.jpg" alt="Welcome screen with starter questions"><br><b>Welcome</b><br>Starter questions for each mode</td>
-<td width="50%" align="center"><img src="docs/screenshots/learning-report.jpg" alt="Learning report with next step and misconceptions"><br><b>Learning report</b><br>Next step, misconceptions and concept history</td>
-</tr>
-<tr>
-<td width="50%" align="center"><img src="docs/screenshots/answer-check.jpg" alt="A wrong answer being explained"><br><b>Answer check</b><br>A verdict, the quoted evidence and why</td>
-<td width="50%" align="center"><img src="docs/screenshots/error-retry.jpg" alt="Error message with a Retry button"><br><b>When something breaks</b><br>The message is kept, with Retry</td>
-</tr>
-</table>
+*Click any picture to see it full size.*
+
+### 👋 Welcome
+Starter questions for each mode.
+
+![Welcome screen with starter questions](docs/screenshots/welcome.jpg)
+
+### 📈 Learning report
+Next step, misconceptions and concept history.
+
+![Learning report with next step and misconceptions](docs/screenshots/learning-report.jpg)
+
+### ✅ Answer check
+A verdict, the student's own words as evidence, and why.
+
+![A wrong answer being explained](docs/screenshots/answer-check.jpg)
+
+### 😵 When something breaks
+The message is kept, with Retry.
+
+![Error message with a Retry button](docs/screenshots/error-retry.jpg)
 
 ## 🏗️ How it works
 
