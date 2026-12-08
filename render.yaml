@@ -1,0 +1,22 @@
+# Render Blueprint for a password-protected demo. Secrets are typed into Render.
+services:
+  - type: web
+    name: biki-tutor
+    runtime: python
+    plan: free
+    buildCommand: >-
+      pip install -r backend/requirements.txt &&
+      python backend/fetch_textbook.py &&
+      python backend/ingest.py &&
+      npm --prefix frontend ci --include=dev &&
+      npm --prefix frontend run build
+    startCommand: uvicorn serve:site --app-dir backend --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
