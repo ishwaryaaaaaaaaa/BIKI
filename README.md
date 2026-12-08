@@ -7,6 +7,15 @@ A Class 9 physics tutor for **Motion** and **Forces**. It keeps conversation con
 - A **fixed pipeline in plain Python**, not agentic
 - Evaluation: [eval/REPORT.md](eval/REPORT.md) · Design decisions: [DECISIONS.md](DECISIONS.md) · AI usage: [AI_USAGE.md](AI_USAGE.md)
 
+## Live demo
+
+**<https://biki-tutor.onrender.com/>**
+
+- **Username:** anything, for example `demo`
+- **Password:** `TYPE-YOUR-PASSWORD-HERE`
+
+**Please give it time to load.** The free server sleeps when idle, so the first visit can take a minute or more. If the learning report is empty, open the **Learning** tab and press **Analyse past answers**. Chats and reports reset when the server restarts.
+
 ## Architecture
 
 ```mermaid
