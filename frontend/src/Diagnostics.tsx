@@ -4,49 +4,70 @@ import type { ChatReply } from "./types";
 
 export default function DiagnosticsPanel({ reply }: { reply: ChatReply | null }) {
   const d = reply?.diagnostics;
-  return (
-    <aside className="card">
-      <h2>AI diagnostics</h2>
-      {!reply || !d ? (
-        <p className="muted">Send a message to see diagnostics.</p>
-      ) : (
-        <>
-          <dl>
-            <dt>Model</dt>
-            <dd>{d.model}</dd>
-            <dt>Embedding model</dt>
-            <dd>{d.embedding_model}</dd>
-            <dt>Latency</dt>
-            <dd>{d.latency_ms} ms</dd>
-            <dt>Input / output tokens</dt>
-            <dd>
-              {d.input_tokens} / {d.output_tokens}
-            </dd>
-            <dt>Model calls</dt>
-            <dd>{d.model_calls}</dd>
-            <dt>Status</dt>
-            <dd>{reply.status}</dd>
-          </dl>
-          {d.error && <p className="notice error">{d.error}</p>}
-          {reply.standalone_question && (
-            <p>
-              <b>Understood as:</b> {reply.standalone_question}
-            </p>
-          )}
+  if (!reply || !d) {
+    return <p className="muted">Send a message to see how the answer was made.</p>;
+  }
 
-          <h3>Retrieved evidence</h3>
-          {reply.retrieved.length === 0 && <p className="muted">Nothing was retrieved.</p>}
-          {reply.retrieved.map((p) => (
-            <details key={p.id}>
-              <summary>
-                {p.id} · score {p.score.toFixed(3)} ·{" "}
-                {reply.citations.some((c) => c.id === p.id) ? "cited" : "not cited"}
-              </summary>
-              <p>{p.excerpt}…</p>
-            </details>
-          ))}
+  return (
+    <>
+      <div className="tiles">
+        <div>
+          <b>{(d.latency_ms / 1000).toFixed(1)} s</b>
+          <span>latency</span>
+        </div>
+        <div>
+          <b>{d.model_calls}</b>
+          <span>model calls</span>
+        </div>
+        <div>
+          <b>{d.input_tokens.toLocaleString()}</b>
+          <span>input tokens</span>
+        </div>
+        <div>
+          <b>{d.output_tokens.toLocaleString()}</b>
+          <span>output tokens</span>
+        </div>
+      </div>
+
+      <dl>
+        <dt>Status</dt>
+        <dd>
+          <span className={`pill ${reply.status === "answered" ? "good" : "warn"}`}>
+            {reply.status.replaceAll("_", " ")}
+          </span>
+        </dd>
+        <dt>Model</dt>
+        <dd>{d.model}</dd>
+        <dt>Embeddings</dt>
+        <dd>{d.embedding_model}</dd>
+      </dl>
+      {d.error && <p className="notice error">{d.error}</p>}
+
+      {reply.standalone_question && (
+        <>
+          <h3>Understood as</h3>
+          <p className="quote">{reply.standalone_question}</p>
         </>
       )}
-    </aside>
+
+      <h3>Retrieved evidence</h3>
+      {reply.retrieved.length === 0 && <p className="muted">Nothing was retrieved.</p>}
+      {reply.retrieved.map((p) => {
+        const cited = reply.citations.some((c) => c.id === p.id);
+        return (
+          <details key={p.id} className={cited ? "item cited" : "item"}>
+            <summary>
+              <span className="mono">{p.id}</span>
+              {cited && <span className="pill good">cited</span>}
+              <span className="score">{p.score.toFixed(3)}</span>
+              <span className="bar" aria-hidden="true">
+                <span style={{ width: `${Math.max(0, Math.min(1, p.score)) * 100}%` }} />
+              </span>
+            </summary>
+            <p>{p.excerpt}…</p>
+          </details>
+        );
+      })}
+    </>
   );
 }
