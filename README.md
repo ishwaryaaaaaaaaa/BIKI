@@ -30,7 +30,7 @@
 | | |
 |--|--|
 | **Username** | anything, for example `demo` |
-| **Password** | `TYPE-YOUR-PASSWORD-HERE` |
+| **Password** | `4321` |
 
 > [!IMPORTANT]
 > **Please give it time to load.** The free server sleeps when idle, so the first visit can take a minute or more. If the learning report is empty, open the **Learning** tab and press **Analyse past answers**. Chats and reports reset when the server restarts.
