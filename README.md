@@ -29,7 +29,7 @@
 
 | | |
 |--|--|
-| **Username** | anything, for example `demo` |
+| **Username** |  `any name` |
 | **Password** | `4321` |
 
 > [!IMPORTANT]
