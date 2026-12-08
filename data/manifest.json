@@ -1,0 +1,12 @@
+{
+  "created_at": "2026-12-07T20:09:58.000287+00:00",
+  "embed_model": "gemini-embedding-001",
+  "max_words": 180,
+  "overlap_words": 40,
+  "pieces": 158,
+  "sources": {
+    "iesc104.pdf": "9a9299f272e2e760b7b58e4ecbf697fd65e51ab0fe181d55c0aff8ce4d19e8a4",
+    "iesc106.pdf": "29b329c7508ffa12ef5114ebe0c9f5602414981aacb7075de37a7869c12351b9",
+    "knowledge_sources.json": "730bd838e6c330380286ae22550b3339b2d220380e88359bb6003e05e8713252"
+  }
+}

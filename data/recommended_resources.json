@@ -1,0 +1,66 @@
+[
+  {
+    "type": "simulation",
+    "concept": "motion_graphs",
+    "title": "PhET: The Moving Man",
+    "url": "https://phet.colorado.edu/en/simulations/moving-man",
+    "why": "Move a figure and watch its position, velocity and acceleration graphs.",
+    "safety_note": ""
+  },
+  {
+    "type": "simulation",
+    "concept": "friction_forces",
+    "title": "PhET: Forces and Motion Basics",
+    "url": "https://phet.colorado.edu/en/simulations/forces-and-motion-basics",
+    "why": "Try balanced and unbalanced forces, friction and different masses.",
+    "safety_note": ""
+  },
+  {
+    "type": "simulation",
+    "concept": "momentum",
+    "title": "PhET: Collision Lab",
+    "url": "https://phet.colorado.edu/en/simulations/collision-lab",
+    "why": "Explore what happens to moving objects when they collide.",
+    "safety_note": ""
+  },
+  {
+    "type": "video",
+    "concept": "inertia",
+    "title": "PBS Be Smart: Crash Test Science",
+    "url": "https://www.pbs.org/video/crash-test-science-hacking-physics-to-save-lives-8amuau",
+    "why": "Shows how seat belts, airbags and crumple zones make a stop take longer.",
+    "safety_note": "Shows vehicle crash tests."
+  },
+  {
+    "type": "video",
+    "concept": "momentum",
+    "title": "IIHS Classroom video directory",
+    "url": "https://classroom.iihs.org/video-directory/",
+    "why": "Videos on the physics of car crashes.",
+    "safety_note": "Shows vehicle crash tests."
+  },
+  {
+    "type": "activity",
+    "concept": "third_law",
+    "title": "NASA: balloon propulsion activity",
+    "url": "https://www.grc.nasa.gov/WWW/K-12/rocket/BottleRocket/Shari/propulsion_act.htm",
+    "why": "Air leaving a balloon one way and the balloon moving the other way shows an action and reaction pair.",
+    "safety_note": "Do not put balloons in your mouth if you have a latex allergy. Keep away from faces and small children."
+  },
+  {
+    "type": "activity",
+    "concept": "momentum",
+    "title": "IIHS: Egg Crash",
+    "url": "https://classroom.iihs.org/wp-content/uploads/2019/03/Egg-Crash_Teacher.pdf",
+    "why": "Design a landing pad that makes an egg stop more slowly.",
+    "safety_note": "Do it with an adult. Drop from table height only and do not climb a ladder. Wash hands after touching raw egg."
+  },
+  {
+    "type": "activity",
+    "concept": "motion_graphs",
+    "title": "ComPADRE: Dolphin Jump video analysis (optional, advanced)",
+    "url": "https://www.compadre.org/OSP/items/detail.cfm?ID=12090",
+    "why": "Measure real motion from a video with the free Tracker tool.",
+    "safety_note": "Screen activity using the supplied video."
+  }
+]

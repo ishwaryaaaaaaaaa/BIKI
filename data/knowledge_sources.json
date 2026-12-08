@@ -1,0 +1,52 @@
+[
+  {
+    "id": "nasa-rocket-thrust",
+    "concept": "third_law",
+    "publisher": "NASA Glenn Research Center",
+    "title": "Rocket Thrust",
+    "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-thrust",
+    "published": "Updated 24 June 2024",
+    "accessed": "2026-12-08",
+    "text": "A rocket engine produces thrust by sending hot gas out through a nozzle. The amount of thrust depends on how much mass leaves each second, how fast the gas leaves and the pressure at the nozzle exit. A rocket carries its own oxidiser as well as its fuel, so it does not need outside air and can produce thrust in the vacuum of space."
+  },
+  {
+    "id": "isro-lvm3",
+    "concept": "third_law",
+    "publisher": "ISRO",
+    "title": "LVM3 launch vehicle",
+    "url": "https://www.isro.gov.in/GSLVmk3_CON.html",
+    "published": "No date shown",
+    "accessed": "2026-12-08",
+    "text": "LVM3 is an Indian three-stage launch vehicle. It has two S200 solid rocket boosters strapped to its sides, an L110 liquid core stage with two Vikas engines, and a C25 cryogenic upper stage that uses liquid oxygen and liquid hydrogen with a CE-20 engine. It is 43.5 m tall and has a lift-off mass of about 640 tonnes."
+  },
+  {
+    "id": "montana-seat-belts",
+    "concept": "inertia",
+    "publisher": "Montana Driver Education and Training (fact sheet based on HowStuffWorks)",
+    "title": "How Seat Belts Work",
+    "url": "https://opifiles.mt.gov/portals/182/Page%20Files/Driver%20Education/Curriculum/Module%202%20all%20files/2.1-How-Seat-Belts-Work.pdf",
+    "published": "File dated 2006, modified 2013",
+    "accessed": "2026-12-08",
+    "text": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of the body, the rib cage and pelvis, spreads it over a wider area and stretches slightly, so the stop takes a little longer than hitting a hard surface."
+  },
+  {
+    "id": "iihs-impulse",
+    "concept": "momentum",
+    "publisher": "Insurance Institute for Highway Safety",
+    "title": "Egg Crash! Designing a Collision Safety Device",
+    "url": "https://classroom.iihs.org/wp-content/uploads/2019/03/Egg-Crash_Teacher.pdf",
+    "published": "File dated 2018",
+    "accessed": "2026-12-08",
+    "text": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same change in momentum, a longer stopping time means a smaller average force on the person."
+  },
+  {
+    "id": "doe-regenerative-braking",
+    "concept": "second_law",
+    "publisher": "US Department of Energy",
+    "title": "Electric Vehicle Technology Overview",
+    "url": "https://www.energy.gov/femp/articles/federal-fleet-training-electric-vehicle-technology-overview",
+    "published": "28 June 2022",
+    "accessed": "2026-12-08",
+    "text": "In an electric vehicle, regenerative braking runs the motor in reverse. This applies a braking force that slows the vehicle and returns some of the energy to the battery."
+  }
+]
