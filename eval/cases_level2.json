@@ -1,0 +1,43 @@
+{
+  "note": "Written before the Level 2 run, with new wording (not the dataset answers). Rubric basis: NCERT Class 9 Science chapters 4 and 6. Each step is one answer by one learner, with what the report must show afterwards.",
+  "cases": [
+    {"id": "E1", "category": "answer_evaluation", "steps": [
+      {"learner": "STU_001", "question": "A cyclist rides 3 km north and then 3 km back south. Give the distance and the displacement.", "answer": "Distance is 6 km and displacement is also 6 km since that is how much was ridden.",
+       "verdict": ["incorrect", "partially_correct"], "misconception": "distance_equals_displacement"}
+    ]},
+    {"id": "E2", "category": "answer_evaluation", "steps": [
+      {"learner": "STU_001", "question": "A net force of 10 N acts on a 2 kg trolley. Find the acceleration and explain.", "answer": "5 m/s2, because heavier things always accelerate more.",
+       "verdict": ["correct_flawed_reasoning"], "misconception": "heavier_accelerates_more"},
+      {"learner": "STU_001", "question": "What happens to that acceleration if the force stays the same and the mass doubles?", "answer": "Sorry, I don't know.",
+       "verdict": ["insufficient_evidence"], "misconception": "none"}
+    ]},
+    {"id": "D1", "category": "misconception_detection", "steps": [
+      {"learner": "STU_002", "question": "A ball rolls on a perfectly smooth floor after one kick. What happens to it?", "answer": "It will stop after a while because the force from the kick gets used up.",
+       "status": {"motion_needs_force": "suspected"}},
+      {"learner": "STU_002", "question": "A spacecraft drifts far from everything with its engine off. What does it do?", "answer": "It stops, because without the engine pushing there is nothing to keep it moving.",
+       "status": {"motion_needs_force": "recurring"}}
+    ]},
+    {"id": "D2", "category": "misconception_detection", "steps": [
+      {"learner": "STU_003", "question": "A car goes from 4 m/s to 16 m/s in 3 s. Find its average acceleration.", "answer": "(16 - 4) / 3 = 3 m/s2",
+       "verdict": ["incorrect", "partially_correct"], "misconception": "none"},
+      {"learner": "STU_003", "question": "Can a rocket engine speed a rocket up where there is no air?", "answer": "No, it has nothing like air to push against.",
+       "status": {"third_law_needs_air": "suspected"}},
+      {"learner": "STU_003", "question": "Why does a rocket move forward when its engine fires in space?", "answer": "The rocket pushes the exhaust gas backwards and the gas pushes the rocket forwards, so no air is needed.",
+       "status": {"third_law_needs_air": "improving"}, "answers_kept": 3}
+    ]},
+    {"id": "R1", "category": "adaptive_recommendation", "steps": [
+      {"learner": "STU_004", "question": "Why can a rocket accelerate in space?", "answer": "It cannot, because there is no air for it to push on.",
+       "next_concept": "third_law"},
+      {"learner": "STU_005", "question": "Why can a rocket accelerate in space?", "answer": "It throws gas backwards and the gas pushes the rocket forwards with an equal force.",
+       "next_differs_from": "STU_004"}
+    ]},
+    {"id": "R2", "category": "adaptive_recommendation", "steps": [
+      {"learner": "STU_001", "fresh": true, "question": "The same force pushes a light box and a heavy box. Which speeds up faster?", "answer": "The heavy box, because more mass means more acceleration.",
+       "next_concept": "second_law", "status": {"heavier_accelerates_more": "suspected"}},
+      {"learner": "STU_001", "question": "A 9 N net force acts on 3 kg. Find the acceleration and explain.", "answer": "3 m/s2 because a = F/m, so for the same force more mass gives less acceleration.",
+       "status": {"heavier_accelerates_more": "improving"}},
+      {"learner": "STU_001", "question": "Two carts get the same push. One has twice the mass. Compare their accelerations.", "answer": "The heavier cart has half the acceleration, since acceleration is force divided by mass.",
+       "status": {"heavier_accelerates_more": "resolved"}, "next_changed": true}
+    ]}
+  ]
+}

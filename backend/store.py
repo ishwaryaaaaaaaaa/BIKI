@@ -17,6 +17,10 @@ CREATE TABLE IF NOT EXISTS messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT, session_id TEXT NOT NULL,
     role TEXT NOT NULL, text TEXT NOT NULL, details TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS observations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, student_id TEXT NOT NULL,
+    session_id TEXT NOT NULL, source_turn TEXT UNIQUE, data TEXT NOT NULL
+);
 """
 
 
@@ -91,6 +95,26 @@ class Store:
                 (session_id,),
             ).fetchall()
         return [{"role": r, "text": t, "details": json.loads(d)} for r, t, d in rows]
+
+    def observations(self, student_id):
+        """Every judged answer for one student, oldest first. Append only."""
+        with closing(self._connect()) as db:
+            rows = db.execute(
+                "SELECT id, session_id, source_turn, data FROM observations "
+                "WHERE student_id = ? ORDER BY id", (student_id,),
+            ).fetchall()
+        return [{"id": i, "session_id": s, "source_turn": t, **json.loads(d)}
+                for i, s, t, d in rows]
+
+    def add_observation(self, student_id, session_id, data, source_turn=None):
+        """source_turn marks a dataset turn, so it is never counted twice."""
+        self.messages(student_id, session_id)  # ownership check
+        with closing(self._connect()) as db, db:
+            db.execute(
+                "INSERT OR IGNORE INTO observations "
+                "(student_id, session_id, source_turn, data) VALUES (?, ?, ?, ?)",
+                (student_id, session_id, source_turn, json.dumps(data)),
+            )
 
     def add_exchange(self, student_id, session_id, question, reply, details):
         """Save the question and reply together, so history is never half written."""
