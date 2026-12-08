@@ -1,50 +1,165 @@
-# BIKI: Adaptive Learning Intelligence Engine
+<div align="center">
 
-A Class 9 physics tutor for **Motion** and **Forces**. It keeps conversation context, answers from NCERT and checked supplementary sources with references, and (Level 2) tracks what a learner seems to misunderstand and suggests a next step.
+# ✏️ BIKI
 
-- Python + FastAPI backend, React + TypeScript frontend
-- Gemini for answers and embeddings
-- A **fixed pipeline in plain Python**, not agentic
-- Evaluation: [eval/REPORT.md](eval/REPORT.md) · Design decisions: [DECISIONS.md](DECISIONS.md) · AI usage: [AI_USAGE.md](AI_USAGE.md)
+### An adaptive physics tutor for Class 9 · Motion and Forces
 
-## Live demo
+*It remembers the conversation, shows where every answer came from, and notices what you keep getting wrong.*
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-frontend-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-flash--lite-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+
+![Tests](https://img.shields.io/badge/tests-41%20passing-brightgreen)
+![Level 1](https://img.shields.io/badge/Level%201%20benchmark-9%2F9-brightgreen)
+![Level 2](https://img.shields.io/badge/Level%202%20benchmark-6%2F6-brightgreen)
+![Pipeline](https://img.shields.io/badge/pipeline-fixed%2C%20not%20agentic-orange)
+
+**[🚀 Live demo](https://biki-tutor.onrender.com/)** · [📊 Evaluation](eval/REPORT.md) · [🧠 All decisions](DECISIONS.md) · [🤖 AI usage](AI_USAGE.md)
+
+<img src="docs/screenshots/chat-and-diagnostics.jpg" alt="A cited answer about rocket thrust, with the AI diagnostics panel beside it" width="850">
+
+</div>
+
+## 🚀 Live demo
 
 **<https://biki-tutor.onrender.com/>**
 
-- **Username:** anything, for example `demo`
-- **Password:** `TYPE-YOUR-PASSWORD-HERE`
+| | |
+|--|--|
+| **Username** | anything, for example `demo` |
+| **Password** | `TYPE-YOUR-PASSWORD-HERE` |
 
-**Please give it time to load.** The free server sleeps when idle, so the first visit can take a minute or more. If the learning report is empty, open the **Learning** tab and press **Analyse past answers**. Chats and reports reset when the server restarts.
+> [!IMPORTANT]
+> **Please give it time to load.** The free server sleeps when idle, so the first visit can take a minute or more. If the learning report is empty, open the **Learning** tab and press **Analyse past answers**. Chats and reports reset when the server restarts.
 
-## Architecture
+## ✨ What it does
+
+| | Feature | In one line |
+|--|---------|-------------|
+| 💬 | **Remembers context** | "How does *that* give a rocket thrust?" is understood from the earlier turn |
+| 📚 | **Cites its sources** | NCERT pages and checked web sources, clearly labelled apart |
+| 🎭 | **Three modes** | Learn explains, Challenge makes you think first, Research explores real uses |
+| 🙋 | **Asks when unsure** | A vague question gets a question back, not a guess |
+| 🛑 | **Knows its limits** | Says "not in our sources" or declines off-topic and unsafe requests |
+| 🔍 | **Shows its working** | Latency, tokens, retrieved passages and scores |
+| 📈 | **Tracks misconceptions** | From suspected to recurring, improving and resolved, with your own words as evidence |
+
+## 📸 Screens
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/welcome.jpg" alt="Welcome screen with starter questions"><br><b>Welcome</b><br>Starter questions for each mode</td>
+<td width="50%" align="center"><img src="docs/screenshots/learning-report.jpg" alt="Learning report with next step and misconceptions"><br><b>Learning report</b><br>Next step, misconceptions and concept history</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/answer-check.jpg" alt="A wrong answer being explained"><br><b>Answer check</b><br>A verdict, the quoted evidence and why</td>
+<td width="50%" align="center"><img src="docs/screenshots/error-retry.jpg" alt="Error message with a Retry button"><br><b>When something breaks</b><br>The message is kept, with Retry</td>
+</tr>
+</table>
+
+## 🏗️ How it works
 
 ```mermaid
 flowchart LR
-  UI[React screen] -->|/api| API[FastAPI main.py]
-  API --> DB[(SQLite: chats and observations)]
-  API --> C[1. context.py: resolve or ask]
-  C --> R[2. retrieve.py: NumPy search]
-  R --> T[3. tutor.py: scope and answer]
-  T --> K[4. check: citations and format]
+  UI[🖥️ React screen] -->|/api| API[⚙️ FastAPI]
+  API --> C[1 · Understand or ask]
+  C --> R[2 · Search]
+  R --> T[3 · Answer]
+  T --> K[4 · Check citations]
   K --> API
-  R --- IDX[(chunks.json + vectors.npy)]
-  ING[ingest.py, run once] --> IDX
-  API --> E[evaluator.py: judge an answer]
-  E --> L[learning.py: rules and report]
-  C & T & E -.-> G[gemini.py]
+  ING[ingest.py, run once] --> IDX[(158 passages)]
+  IDX --- R
+  API --> DB[(SQLite)]
+  API --> E[Judge a student's answer]
+  E --> L[Rules build the report]
+
+  classDef ui fill:#a9e3dc,stroke:#1b1b1b,color:#1b1b1b
+  classDef step fill:#edf1bf,stroke:#1b1b1b,color:#1b1b1b
+  classDef data fill:#e3c9ee,stroke:#1b1b1b,color:#1b1b1b
+  classDef learn fill:#ffd4cc,stroke:#1b1b1b,color:#1b1b1b
+  class UI,API ui
+  class C,R,T,K step
+  class IDX,DB,ING data
+  class E,L learn
 ```
 
 | Step | What happens | Possible outcome |
 |------|--------------|------------------|
-| Context | Rewrites follow-ups ("that", "it") into a full question and adds textbook search terms | `clarify` if the meaning is unclear |
-| Retrieval | Up to 4 textbook and 2 supplementary pieces, by cosine similarity | |
-| Tutor | Answers in Learn, Challenge or Research mode from those pieces only | `unsupported` for off-topic or unsafe |
-| Fallback | If evidence is missing, searches wider **once** | `not_covered` |
-| Check | Cited IDs must be retrieved ones; no links or page numbers in the text; length limit | One retry, then `error` |
+| 1 · Understand | Rewrites follow-ups into a full question and adds textbook search terms | `clarify` |
+| 2 · Search | Up to 4 textbook and 2 supplementary passages, by cosine similarity | |
+| 3 · Answer | Learn, Challenge or Research, from those passages only | `unsupported` |
+| Fallback | If evidence is missing, search wider **once** | `not_covered` |
+| 4 · Check | Cited IDs must be retrieved ones; no links or page numbers; length limit | one retry, then `error` |
 
-The model names source IDs only. **Code builds the references**, so a reference cannot be invented.
+> [!TIP]
+> The model only names source IDs. **Code builds the references**, so a reference cannot be invented.
 
-## Setup (Windows PowerShell)
+## 🧠 Key decisions
+
+| Decision | Instead of | Why | What it costs |
+|----------|-----------|-----|---------------|
+| Fixed pipeline in plain Python | Agents, LangGraph, ADK | Same steps every time; easy to test and explain | It cannot invent new steps |
+| One bounded fallback | An agent that loops | Predictable time and cost | It cannot fetch sources it does not have |
+| Say "not covered" | Answer from model memory | No unsupported claims | Some real questions stay unsolved |
+| NumPy over a local file | pgvector, Vector Search | 158 passages; nothing to install | Would not suit a large library |
+| Model judges, **code** decides status | Model writes the whole report | Every status can be explained and tested | The rules are simple |
+| Closed list of misconceptions | Free-text labels | Repeats can be counted | Mistakes outside the list are missed |
+| Every judgement quotes the student | Trusting the model | No diagnosis without visible evidence | A bad quote fails the request |
+| Own-words notes from web sources | Copying pages | Reuse licences were mostly not shown | Less detail |
+
+## 🛠️ How we got here
+
+What broke, and what changed because of it:
+
+| 😬 What went wrong | 💡 What changed |
+|--------------------|-----------------|
+| "Why do I fall forward when a bus brakes?" missed the textbook's inertia passage, twice | The question and textbook search words are now searched **separately**, keeping the best score |
+| Research mode refused to discuss a hypothesis | A research-mode rule was added |
+| A strict "don't generalise" rule refused to name an Indian rocket | The rule was relaxed |
+| An honest quote containing a "−" sign failed the quote check | Look-alike characters are normalised, with a test |
+| Retry did not reload chat history | Fixed on the screen |
+| The IIHS lesson says longer stopping time reduces *impulse* | Our note states the correct version: it reduces the average **force** |
+| The deploy server could not verify NCERT's certificate and downloads were cut off | Downloads resume, and a file is kept only if its SHA-256 matches |
+
+**Considered and left out:** image, PDF and voice input (not in the marking rubric, and time was short), and GraphRAG (a next step).
+
+## 📊 Results
+
+### Level 1 · real model calls
+
+| Measure | Result |
+|---------|--------|
+| Benchmark cases | ✅ **9 / 9** |
+| Expected reply type | ✅ **24 / 24** turns |
+| Relevant passage retrieved and cited | ✅ **22 / 22** |
+| Another student's session blocked | ✅ 1 / 1 |
+| Latency, typical (P50) / slow (P95) | ⏱️ 9.2 s / 17.2 s |
+| Answers read by hand | 🟢 20 sound · 🟡 3 minor · 🔴 1 muddled |
+
+### Direct model vs retrieval · 5 questions
+
+| | Direct model | With retrieval |
+|--|--------------|----------------|
+| Passed word checks | 5/5 | 5/5 |
+| Citations | none | all 5 |
+| Input tokens | 246 | 10,311 |
+
+**Retrieval did not make these answers more correct.** It made them traceable and kept them to the textbook, at about 40 times the input tokens.
+
+### Level 2
+
+✅ **6 / 6** cases on two runs, covering evaluation, misconception tracking and changing recommendations.
+
+> [!WARNING]
+> These are small tests. The checks match words and patterns, the cases and the hand review were done by the same AI assistant that wrote the system, and one probable false positive is known. Details are in the [evaluation report](eval/REPORT.md).
+
+## ⚡ Run it yourself
+
+<details>
+<summary><b>Local setup (Windows PowerShell)</b></summary>
 
 Needs Python 3.12, Node 22 and a [Gemini API key](https://aistudio.google.com/apikey). On macOS or Linux use `.venv/bin/python` and `cp`.
 
@@ -93,16 +208,41 @@ npm --prefix frontend run dev
 
 Open <http://localhost:5173>.
 
-## Using the screen
+</details>
+
+<details>
+<summary><b>Using the screen</b></summary>
 
 1. Pick a synthetic student, then resume a session or press **+ New session**.
 2. Pick **Learn**, **Challenge** or **Research** and ask a question.
-3. The **AI diagnostics** tab on the right shows model, latency, tokens and the retrieved pieces with scores.
+3. The **AI diagnostics** tab shows model, latency, tokens and the retrieved passages with scores.
 4. **Learning** tab: press **Analyse past answers** (about a minute the first time), then answer the suggested question and watch the report change.
 
-Try the demonstration scenario: *"What is Newton's third law?"* → *"How does that give a rocket its thrust?"* → *"Does it work where there is no air?"* → *"Which Indian rocket uses this?"*
+Demonstration scenario: *"What is Newton's third law?"* → *"How does that give a rocket its thrust?"* → *"Does it work where there is no air?"* → *"Which Indian rocket uses this?"*
 
-## Hosted demo on Render (optional)
+</details>
+
+<details>
+<summary><b>Tests and benchmarks</b></summary>
+
+```powershell
+.venv\Scripts\python.exe -m unittest discover -s tests
+```
+
+Tests use a fake model and need no key. The benchmarks call the real model:
+
+```powershell
+.venv\Scripts\python.exe eval\run_eval.py
+```
+
+```powershell
+.venv\Scripts\python.exe eval\run_eval_level2.py
+```
+
+</details>
+
+<details>
+<summary><b>Hosting on Render</b></summary>
 
 [render.yaml](render.yaml) describes one free web service. The build downloads the textbook from NCERT and creates the index; [backend/serve.py](backend/serve.py) serves the screen and the API behind a shared password.
 
@@ -110,13 +250,13 @@ Try the demonstration scenario: *"What is Newton's third law?"* → *"How does t
 2. When asked, enter `GEMINI_API_KEY` and `APP_PASSWORD`.
 3. Open the service address. Any username works; the password is `APP_PASSWORD`.
 
-The shared password only keeps strangers out; it does not separate students. On the free plan the service sleeps when idle, and chats and reports are lost on restart.
+The shared password only keeps strangers out; it does not separate students.
 
-**Sticker art:** the images in `frontend/public/stickers/` are not my work (they appear to be the "Flork" meme character) and no licence for them is claimed. They are used only to illustrate this non-commercial demo. Delete the folder and the screen uses a character drawn in code.
+</details>
 
-## API
+## 🔌 API
 
-Interactive documentation: <http://localhost:8000/docs>
+Interactive documentation when running locally: <http://localhost:8000/docs>
 
 | Method and path | Body or query | Returns |
 |-----------------|---------------|---------|
@@ -127,6 +267,9 @@ Interactive documentation: <http://localhost:8000/docs>
 | `POST /students/{id}/analyze` | | Judges unjudged dataset answers; returns the report |
 | `POST /answers` | `student_id`, `session_id`, `question`, `answer` | `evaluation` and updated `report` |
 | `GET /students/{id}/report` | | Learning Intelligence Report |
+
+<details>
+<summary><b>Reply shape and structured model outputs</b></summary>
 
 `POST /chat` reply:
 
@@ -145,8 +288,6 @@ Interactive documentation: <http://localhost:8000/docs>
 
 `model_calls` counts every request to Gemini, including embeddings and retries.
 
-## Structured model outputs
-
 All model replies must follow a JSON schema and are checked again in code.
 
 | Step | Fields | Extra checks |
@@ -155,20 +296,22 @@ All model replies must follow a JSON schema and are checked again in code.
 | Tutor | `status`, `answer`, `sources_used` | Known IDs, no links or page numbers, at most 220 words |
 | Evaluator | `verdict`, `concept`, `misconception`, `quote`, `explanation`, `sources_used` | Closed lists; the quote must appear in the student's answer |
 
-## Level 2 method
+</details>
 
-The model judges one answer at a time. Plain rules in `learning.py` decide the rest, and observations are only ever added.
+## 📈 Level 2 method
+
+The model judges one answer at a time. Plain rules in [learning.py](backend/learning.py) decide the rest, and observations are only ever added.
 
 | Evidence | Misconception status |
 |----------|----------------------|
-| Seen once | suspected |
-| Seen twice or more | recurring |
-| Then one correct answer on that concept | improving |
-| Then two | resolved |
+| Seen once | 🟡 suspected |
+| Seen twice or more | 🔴 recurring |
+| Then one correct answer on that concept | 🔵 improving |
+| Then two | 🟢 resolved |
 
-The next step goes to a recurring mistake first, then a suspected one, then the weakest concept. Concepts and misconceptions are a closed, hand-written list in `taxonomy.py`.
+The next step goes to a recurring mistake first, then a suspected one, then the weakest concept. Concepts and misconceptions are a closed, hand-written list in [taxonomy.py](backend/taxonomy.py).
 
-## Model and configuration
+## ⚙️ Model and configuration
 
 | Setting | Value |
 |---------|-------|
@@ -178,9 +321,9 @@ The next step goes to a recurring mistake first, then a suspected one, then the 
 | Chunking | Whole sentences, up to 180 words, up to 40 overlapping |
 | History used | Last 6 messages, 500 characters each |
 
-Requests are logged to `logs/requests.jsonl` with model, latency, tokens, errors and piece IDs, without message text.
+Requests are logged to `logs/requests.jsonl` with model, latency, tokens, errors and passage IDs, without message text.
 
-## Sources
+## 📚 Sources
 
 **Primary:** NCERT, Class 9 Science (*Exploration*), Chapters 4 and 6, from ncert.nic.in. The downloaded files are dated April 2026 (modified May 2026). No edition year was found in their extracted text. Accessed 8 December 2026.
 
@@ -198,31 +341,9 @@ Links to simulations, videos and activities (PhET, PBS, IIHS, NASA, ComPADRE) ar
 
 **Student data:** `data/student_interactions.json` is the synthetic file supplied with the assessment. No real student data is used.
 
-## Tests and evaluation
+**Sticker art:** the images in `frontend/public/stickers/`, also visible in the screenshots, are not my work (they appear to be the "Flork" meme character) and no licence for them is claimed. They are used only to illustrate this non-commercial demo. Delete the folder and the screen uses a character drawn in code.
 
-```powershell
-.venv\Scripts\python.exe -m unittest discover -s tests
-```
-
-Tests use a fake model and need no key. The benchmarks call the real model:
-
-```powershell
-.venv\Scripts\python.exe eval\run_eval.py
-```
-
-```powershell
-.venv\Scripts\python.exe eval\run_eval_level2.py
-```
-
-## Choices that differ from the preferred stack
-
-| Preferred | Used | Why |
-|-----------|------|-----|
-| pgvector or Vertex AI Vector Search | NumPy over a local file | 158 pieces; nothing to install; the search is a few lines. Does not suit a large library |
-| LangGraph or ADK | Native Python | The steps never change |
-| Docker | Not provided | Time; local setup is the six steps above |
-
-## Mapping to Google Cloud (not implemented)
+## ☁️ Mapping to Google Cloud (not implemented)
 
 | Local | On GCP | Change needed |
 |-------|--------|---------------|
@@ -234,13 +355,11 @@ Tests use a fake model and need no key. The benchmarks call the real model:
 | `.env` | Secret Manager and a service account | No key in images |
 | `logs/` | Cloud Logging | Write to standard output |
 
-**Login and authorisation must be added before any deployment:** today anyone using the screen can choose any student.
+Docker is not provided. **Real login and authorisation must be added before any real use:** today anyone with the demo password can choose any student.
 
-### Approximate model cost
+**Approximate model cost:** an average benchmark turn used about 2,360 input and 170 output tokens. At the Gemini API paid price for `gemini-3.5-flash-lite` seen on 8 December 2026 ($0.30 per million input, $2.50 per million output, [pricing page](https://ai.google.dev/gemini-api/docs/pricing)), that is about **$0.0011 per turn, or $1.10 per 1,000 turns**. Embedding costs are small and not included. Vertex AI, Cloud Run, Cloud SQL and storage were not estimated.
 
-From the Level 1 benchmark, an average turn used about 2,360 input and 170 output tokens. At the Gemini API paid price for `gemini-3.5-flash-lite` seen on 8 December 2026 ($0.30 per million input, $2.50 per million output, [pricing page](https://ai.google.dev/gemini-api/docs/pricing)), that is about **$0.0011 per turn, or $1.10 per 1,000 turns**. Embedding costs are small and not included. Vertex AI prices and the cost of Cloud Run, Cloud SQL and storage were not estimated.
-
-## Limitations
+## 🚧 Limitations and next steps
 
 - Nothing verifies that every sentence is supported by its cited source.
 - Conservation of momentum has no source, so the sticking-carts question is `not_covered`.
@@ -250,4 +369,4 @@ From the Level 1 benchmark, an average turn used about 2,360 input and 170 outpu
 - Prompt-based guardrails were each tried once; they are not guarantees.
 - No login. The student selector is not security.
 
-Next steps: harder curriculum-specific benchmark questions, a minimum retrieval score based on measurements, a sentence-level support check, and a concept graph to link related ideas during retrieval.
+**Next:** harder benchmark questions, a measured minimum retrieval score, a sentence-level support check, and a concept graph to link related ideas during retrieval.
