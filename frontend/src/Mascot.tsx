@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 
-export type Mood = "hello" | "happy" | "think" | "confused" | "shrug" | "stop" | "cheer" | "oops";
+export type Mood = "hello" | "happy" | "confused" | "shrug" | "stop" | "cheer" | "oops";
 
 const EYES = (
   <>
@@ -28,15 +28,6 @@ const POSES: Record<Mood, React.ReactNode> = {
       {CLOSED_EYES}
       <path d="M39 51 Q50 61 61 51" />
       <path d="M23 50 Q10 54 16 66 M77 50 Q90 54 84 66" />
-    </>
-  ),
-  think: (
-    <>
-      <circle cx="43" cy="37" r="3" className="ink" />
-      <circle cx="61" cy="37" r="3" className="ink" />
-      <path d="M43 55 L55 53" />
-      <path d="M23 50 Q12 58 18 68 M77 54 Q80 70 58 62" />
-      <text x="82" y="24">?</text>
     </>
   ),
   confused: (

@@ -4,11 +4,20 @@ import { useEffect, useState } from "react";
 import { getMessages, getStudents, newSession, sendChat } from "./api";
 import Chat from "./Chat";
 import DiagnosticsPanel from "./Diagnostics";
+import LearningPanel from "./LearningPanel";
+import Mascot from "./Mascot";
 import type { ChatReply, Message, Mode, Student } from "./types";
 
 const MODES: Mode[] = ["learn", "challenge", "research"];
 
+const MODE_HINT: Record<Mode, string> = {
+  learn: "Clear explanations from your textbook.",
+  challenge: "BIKI asks you to think before it explains.",
+  research: "Explore real-world uses, with sources beyond the textbook.",
+};
+
 export default function App() {
+  const [tab, setTab] = useState<"diagnostics" | "learning">("diagnostics");
   const [students, setStudents] = useState<Student[]>([]);
   const [studentId, setStudentId] = useState("");
   const [sessionId, setSessionId] = useState("");
@@ -107,7 +116,46 @@ export default function App() {
   return (
     <div className="page">
       <header>
-        <strong>BIKI</strong> AI Learning Playground
+        <div className="brand">
+          <Mascot mood="hello" size={58} />
+          <div>
+            <h1>BIKI</h1>
+            <span className="muted">Class 9 Physics · Motion and Forces</span>
+          </div>
+        </div>
+        <div className="selectors">
+          <label>
+            Student
+            <select
+              value={studentId}
+              disabled={sending}
+              onChange={(e) =>
+                chooseStudent(students.find((s) => s.student_id === e.target.value)!)
+              }
+            >
+              {students.map((s) => (
+                <option key={s.student_id}>{s.student_id}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Session
+            <select
+              value={sessionId}
+              disabled={sending}
+              onChange={(e) => setSessionId(e.target.value)}
+            >
+              {student?.sessions.map((id) => (
+                <option key={id} value={id}>
+                  {id.replace(`${studentId}_`, "")}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button onClick={startSession} disabled={sending || !studentId}>
+            + New session
+          </button>
+        </div>
       </header>
 
       {loadError && (
@@ -118,52 +166,18 @@ export default function App() {
 
       <div className="columns">
         <main className="card">
-          <div className="selectors">
-            <label>
-              Student
-              <select
-                value={studentId}
-                disabled={sending}
-                onChange={(e) =>
-                  chooseStudent(students.find((s) => s.student_id === e.target.value)!)
-                }
-              >
-                {students.map((s) => (
-                  <option key={s.student_id}>{s.student_id}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Session
-              <select
-                value={sessionId}
-                disabled={sending}
-                onChange={(e) => setSessionId(e.target.value)}
-              >
-                {student?.sessions.map((id) => (
-                  <option key={id} value={id}>
-                    {id.replace(`${studentId}_`, "")}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button onClick={startSession} disabled={sending || !studentId}>
-              + New session
-            </button>
-          </div>
-
-          <p className="muted">Class 9 · Science (Physics) · Motion / Forces</p>
-
-          <div className="modes">
+          <div className="segmented">
             {MODES.map((m) => (
               <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)}>
                 {m[0].toUpperCase() + m.slice(1)}
               </button>
             ))}
           </div>
+          <p className="hint">{MODE_HINT[mode]}</p>
 
           <Chat
             key={sessionId}
+            mode={mode}
             messages={messages}
             loading={loading}
             sending={sending}
@@ -173,7 +187,25 @@ export default function App() {
           />
         </main>
 
-        <DiagnosticsPanel reply={lastReply} />
+        <aside className="card side">
+          <div className="segmented">
+            <button aria-pressed={tab === "learning"} onClick={() => setTab("learning")}>
+              Learning
+            </button>
+            <button aria-pressed={tab === "diagnostics"} onClick={() => setTab("diagnostics")}>
+              AI diagnostics
+            </button>
+          </div>
+          <div className="panel" hidden={tab !== "diagnostics"}>
+            <DiagnosticsPanel reply={lastReply} />
+          </div>
+          {/* hidden, not removed, so a half-typed answer survives a tab switch */}
+          <div className="panel" hidden={tab !== "learning"}>
+            {studentId && (
+              <LearningPanel key={studentId} studentId={studentId} sessionId={sessionId} />
+            )}
+          </div>
+        </aside>
       </div>
     </div>
   );

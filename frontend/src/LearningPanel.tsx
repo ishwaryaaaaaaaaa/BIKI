@@ -11,7 +11,7 @@ const words = (id: string) => id.replaceAll("_", " ");
 const REACTION: Record<string, [Mood, string]> = {
   correct: ["cheer", "Fantastic!"],
   partially_correct: ["happy", "Nearly there!"],
-  correct_flawed_reasoning: ["think", "Check the why…"],
+  correct_flawed_reasoning: ["confused", "Check the why…"],
   incorrect: ["confused", "Let's look again"],
   insufficient_evidence: ["shrug", "Tell me more?"],
 };
