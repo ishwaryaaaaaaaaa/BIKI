@@ -51,6 +51,37 @@ export interface ChatReply {
   diagnostics: Diagnostics;
 }
 
+export interface Observation {
+  id?: number;
+  session_id?: string;
+  question?: string;
+  verdict: string;
+  concept: string;
+  misconception: string;
+  quote: string;
+  explanation: string;
+  sources: string[];
+}
+
+export interface Report {
+  student_id: string;
+  answers_judged: number;
+  concepts: { id: string; name: string; level: string; history: Observation[] }[];
+  misconceptions: {
+    id: string;
+    idea: string;
+    status: string;
+    times_seen: number;
+    evidence: Observation[];
+  }[];
+  next_step: {
+    activity: string;
+    question: string;
+    reason: string;
+    resource: Resource | null;
+  } | null;
+}
+
 export interface Message {
   role: "student" | "tutor";
   text: string;

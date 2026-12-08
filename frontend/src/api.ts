@@ -1,6 +1,6 @@
 // The only file that talks to the backend
 
-import type { ChatReply, Message, Mode, Student } from "./types";
+import type { ChatReply, Message, Mode, Observation, Report, Student } from "./types";
 
 const TIMEOUT_MS = 120_000;
 
@@ -25,5 +25,19 @@ export const getMessages = (studentId: string, sessionId: string) =>
 export const newSession = (studentId: string) =>
   request<{ session_id: string }>("/sessions", { student_id: studentId });
 
-export const sendChat = (studentId: string, sessionId: string, message: string, mode: Mode) =>
+export const getReport = (studentId: string) =>
+  request<Report>(`/students/${encodeURIComponent(studentId)}/report`);
+
+export const analyzeHistory = (studentId: string) =>
+  request<Report>(`/students/${encodeURIComponent(studentId)}/analyze`, {});
+
+export const sendAnswer = (studentId: string, sessionId: string, question: string, answer: string) =>
+  request<{ evaluation: Observation; report: Report }>("/answers", {
+    student_id: studentId,
+    session_id: sessionId,
+    question,
+    answer,
+  });
+
+export const sendChat =(studentId: string, sessionId: string, message: string, mode: Mode) =>
   request<ChatReply>("/chat", { student_id: studentId, session_id: sessionId, message, mode });
