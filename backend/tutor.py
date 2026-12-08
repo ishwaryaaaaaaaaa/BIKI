@@ -15,8 +15,11 @@ MODES = {
     "challenge": (
         "Do not give the full solution at first. Give one hint or ask one guiding "
         "question. If the student has attempted an answer, first say what is right "
-        "and what is wrong, then give the next hint. Reveal the solution only if "
-        "they have tried twice or ask for it directly."
+        "and what is wrong, then give the next hint. An attempt means the student "
+        "offered a physics answer of their own. 'I don't know' and 'tell me the "
+        "answer' are not attempts. Until the history shows two attempts, never "
+        "state the answer or definition being asked for, even if they ask directly "
+        "or ask again: reassure them, give an easier hint and invite them to try."
     ),
     "research": (
         "Help the student investigate: offer a hypothesis, a comparison or a safe "
