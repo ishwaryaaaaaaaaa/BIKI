@@ -1,0 +1,17 @@
+# Secrets: never upload these
+.env
+
+# Textbook material: we must not redistribute it
+data/sources/
+data/chunks.json
+data/vectors.npy
+
+# Local chat history and logs
+data/biki.db
+logs/
+
+# Rebuilt on each computer
+.venv/
+__pycache__/
+node_modules/
+dist/
