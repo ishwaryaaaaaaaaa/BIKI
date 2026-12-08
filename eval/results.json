@@ -1,0 +1,2019 @@
+{
+  "config": {
+    "run_at": "2026-12-08 03:52 UTC",
+    "model": "gemini-3.5-flash-lite",
+    "embedding_model": "gemini-embedding-001",
+    "temperature": 0.2,
+    "limits": {
+      "textbook": 4,
+      "supplementary": 2
+    },
+    "chunk_words": 180,
+    "overlap_words": 40,
+    "pieces": 158
+  },
+  "cases": [
+    {
+      "id": "M1",
+      "category": "multi_turn",
+      "turns": [
+        {
+          "message": "Why do the plates stay put if someone yanks the tablecloth away very fast?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c021",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 7",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              },
+              {
+                "id": "iesc106-c022",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 7",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc106-c021",
+                "type": "textbook",
+                "score": 0.7223,
+                "excerpt": "Think as a Scientist Meet a Scientist In ancient times, it was well recognised that a force was required to move a stationary object or to stop a moving object. But was a force required to keep an obj"
+              },
+              {
+                "id": "iesc106-c022",
+                "type": "textbook",
+                "score": 0.7043,
+                "excerpt": "Along with this, Newton presented two more laws of motion in 1687. The formulation of these three laws of motion was a defining moment in the history of science. The unit of force is named after Newto"
+              },
+              {
+                "id": "iesc106-c065",
+                "type": "textbook",
+                "score": 0.6853,
+                "excerpt": "y Newton’s second law of motion: When a net force acts on an object, the object accelerates in the direction of the net force. The magnitude of the acceleration is proportional to the magnitude of the"
+              },
+              {
+                "id": "iesc106-c034",
+                "type": "textbook",
+                "score": 0.6807,
+                "excerpt": "This means that for a given magnitude of a force, the acceleration produced is inversely related to the mass of the object. The relation between force, mass and acceleration is expressed in the Newton"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.6613,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6489,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              }
+            ],
+            "standalone_question": "Why do the plates stay put if someone yanks the tablecloth away very fast?",
+            "status": "answered",
+            "answer": "The plates stay put because of inertia, which is the tendency of objects to resist any change in their state of rest or motion. According to Newton's first law of motion, an object at rest remains at rest unless a net force acts upon it. When you yank the tablecloth away very fast, the force is not applied to the plates for long enough to move them, so they stay in place.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 5247,
+              "input_tokens": 1964,
+              "output_tokens": 178,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "What is that property called, and which law is built on it?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c021",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 7",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "label": "Montana Driver Education and Training (fact sheet based on HowStuffWorks): How Seat Belts Work (File dated 2006, modified 2013)",
+                "url": "https://opifiles.mt.gov/portals/182/Page%20Files/Driver%20Education/Curriculum/Module%202%20all%20files/2.1-How-Seat-Belts-Work.pdf"
+              }
+            ],
+            "resources": [
+              {
+                "type": "video",
+                "concept": "inertia",
+                "title": "PBS Be Smart: Crash Test Science",
+                "url": "https://www.pbs.org/video/crash-test-science-hacking-physics-to-save-lives-8amuau",
+                "why": "Shows how seat belts, airbags and crumple zones make a stop take longer.",
+                "safety_note": "Shows vehicle crash tests."
+              }
+            ],
+            "retrieved": [
+              {
+                "id": "iesc106-c021",
+                "type": "textbook",
+                "score": 0.7267,
+                "excerpt": "Think as a Scientist Meet a Scientist In ancient times, it was well recognised that a force was required to move a stationary object or to stop a moving object. But was a force required to keep an obj"
+              },
+              {
+                "id": "iesc106-c022",
+                "type": "textbook",
+                "score": 0.7266,
+                "excerpt": "Along with this, Newton presented two more laws of motion in 1687. The formulation of these three laws of motion was a defining moment in the history of science. The unit of force is named after Newto"
+              },
+              {
+                "id": "iesc106-c023",
+                "type": "textbook",
+                "score": 0.715,
+                "excerpt": "In such a case, its acceleration is zero. An object at rest means that it has zero velocity. Remember that constant velocity means that there is no change in the magnitude or the direction of velocity"
+              },
+              {
+                "id": "iesc106-c024",
+                "type": "textbook",
+                "score": 0.7017,
+                "excerpt": "The net force acting on the box is zero and as per the Newton’s first law of motion, the box will continue moving with constant velocity. Example 6.3: Draw (i) position-time, and (ii) velocity-time gr"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.6606,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6448,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              }
+            ],
+            "standalone_question": "What is the property called that keeps plates in place when a tablecloth is yanked away, and which law is built on it?",
+            "status": "answered",
+            "answer": "This property is called inertia, which Isaac Newton used to describe the tendency of objects to resist any change in their state of rest or uniform motion. Newton used this idea to frame his first law of motion. For example, when a car stops suddenly, the people inside tend to keep moving at their earlier speed because of inertia.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 13624,
+              "input_tokens": 2242,
+              "output_tokens": 186,
+              "model_calls": 5,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "So a moving object needs a constant push to keep moving, yes?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c021",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 7",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              },
+              {
+                "id": "iesc106-c065",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 19",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              },
+              {
+                "id": "iesc106-c026",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF pages 8-9",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc106-c021",
+                "type": "textbook",
+                "score": 0.7654,
+                "excerpt": "Think as a Scientist Meet a Scientist In ancient times, it was well recognised that a force was required to move a stationary object or to stop a moving object. But was a force required to keep an obj"
+              },
+              {
+                "id": "iesc106-c022",
+                "type": "textbook",
+                "score": 0.7399,
+                "excerpt": "Along with this, Newton presented two more laws of motion in 1687. The formulation of these three laws of motion was a defining moment in the history of science. The unit of force is named after Newto"
+              },
+              {
+                "id": "iesc106-c065",
+                "type": "textbook",
+                "score": 0.7146,
+                "excerpt": "y Newton’s second law of motion: When a net force acts on an object, the object accelerates in the direction of the net force. The magnitude of the acceleration is proportional to the magnitude of the"
+              },
+              {
+                "id": "iesc106-c026",
+                "type": "textbook",
+                "score": 0.7126,
+                "excerpt": "But by applying additional forces, a condition can be achieved where the net force on the object is zero. Explain with the help of an example. Pause and Ponder Newton’s first law of motion describes t"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.6535,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6437,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              }
+            ],
+            "standalone_question": "So a moving object needs a constant push to keep moving, yes?",
+            "status": "answered",
+            "answer": "Actually, that is a common misconception! Once an object is moving, no further force is required to keep it moving with a constant velocity if all impediments, like friction, are removed. For example, if a ball moves on a smooth frictionless surface and no net force is applied, its velocity will remain the same.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 3840,
+              "input_tokens": 2388,
+              "output_tokens": 192,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "What changes if the floor under it is rough?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c020",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 7",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              },
+              {
+                "id": "iesc106-c064",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF pages 18-19",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc106-c065",
+                "type": "textbook",
+                "score": 0.7385,
+                "excerpt": "y Newton’s second law of motion: When a net force acts on an object, the object accelerates in the direction of the net force. The magnitude of the acceleration is proportional to the magnitude of the"
+              },
+              {
+                "id": "iesc106-c021",
+                "type": "textbook",
+                "score": 0.734,
+                "excerpt": "Think as a Scientist Meet a Scientist In ancient times, it was well recognised that a force was required to move a stationary object or to stop a moving object. But was a force required to keep an obj"
+              },
+              {
+                "id": "iesc106-c023",
+                "type": "textbook",
+                "score": 0.7277,
+                "excerpt": "In such a case, its acceleration is zero. An object at rest means that it has zero velocity. Remember that constant velocity means that there is no change in the magnitude or the direction of velocity"
+              },
+              {
+                "id": "iesc106-c020",
+                "type": "textbook",
+                "score": 0.7204,
+                "excerpt": "100 Exploration|Grade 9 on which it moves. A smaller reading indicates a smaller force of friction, while a larger reading indicates a larger force of friction. From Activities 6.1 and 6.2, we conclud"
+              },
+              {
+                "id": "iesc106-c010",
+                "type": "textbook",
+                "score": 0.7184,
+                "excerpt": "How Forces Affect Motion 97 6.3 The Force of Friction: Often Overlooked but Always Present You have learnt about the force of friction in an earlier grade but now let us learn more about it. Suppose a"
+              },
+              {
+                "id": "iesc106-c022",
+                "type": "textbook",
+                "score": 0.712,
+                "excerpt": "Along with this, Newton presented two more laws of motion in 1687. The formulation of these three laws of motion was a defining moment in the history of science. The unit of force is named after Newto"
+              },
+              {
+                "id": "iesc106-c024",
+                "type": "textbook",
+                "score": 0.7079,
+                "excerpt": "The net force acting on the box is zero and as per the Newton’s first law of motion, the box will continue moving with constant velocity. Example 6.3: Draw (i) position-time, and (ii) velocity-time gr"
+              },
+              {
+                "id": "iesc106-c064",
+                "type": "textbook",
+                "score": 0.7074,
+                "excerpt": "6.35). Fig. 6.35: External forces on a system of two boxes attached together by a string Box 2 N1 + N2 (m1 + m2) g Box 1 F Ready to Go Beyond While walking, your arms and legs move in a complex manner"
+              },
+              {
+                "id": "iesc106-c049",
+                "type": "textbook",
+                "score": 0.7065,
+                "excerpt": "6.25). The ground applies an opposite force on your feet to make you move forward. The force applied by the ground is in the form of friction. Thus, in this case friction helps you move rather than op"
+              },
+              {
+                "id": "iesc106-c073",
+                "type": "textbook",
+                "score": 0.7063,
+                "excerpt": "Scientists have been trying to find ways to reduce friction between surfaces by using lubricants, coatings or texturing of surfaces, streamlining shapes of objects, and by using magnetic levitation. T"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6582,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.6487,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              },
+              {
+                "id": "supp-doe-regenerative-braking",
+                "type": "supplementary",
+                "score": 0.6052,
+                "excerpt": "In an electric vehicle, regenerative braking runs the motor in reverse. This applies a braking force that slows the vehicle and returns some of the energy to the battery."
+              },
+              {
+                "id": "supp-nasa-rocket-thrust",
+                "type": "supplementary",
+                "score": 0.5941,
+                "excerpt": "A rocket engine produces thrust by sending hot gas out through a nozzle. The amount of thrust depends on how much mass leaves each second, how fast the gas leaves and the pressure at the nozzle exit. "
+              },
+              {
+                "id": "supp-isro-lvm3",
+                "type": "supplementary",
+                "score": 0.5287,
+                "excerpt": "LVM3 is an Indian three-stage launch vehicle. It has two S200 solid rocket boosters strapped to its sides, an L110 liquid core stage with two Vikas engines, and a C25 cryogenic upper stage that uses l"
+              }
+            ],
+            "standalone_question": "What changes if the floor under the moving object is rough?",
+            "status": "answered",
+            "answer": "When the floor is rough, a force of friction acts on a moving object in the direction opposite to its motion. A smaller force of friction causes the velocity of an object to decrease more slowly so it travels a larger distance before stopping.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 20875,
+              "input_tokens": 6286,
+              "output_tokens": 267,
+              "model_calls": 9,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "New topic: how is velocity different from speed?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc104-c068",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 21",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              },
+              {
+                "id": "iesc104-c007",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 3",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              },
+              {
+                "id": "iesc104-c016",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 6",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              },
+              {
+                "id": "iesc104-c008",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF pages 3-4",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc104-c068",
+                "type": "textbook",
+                "score": 0.7132,
+                "excerpt": "y The average speed of an object is the total distance travelled divided by the time interval during which this distance is covered. y The average velocity of an object in a time interval is the chang"
+              },
+              {
+                "id": "iesc104-c007",
+                "type": "textbook",
+                "score": 0.711,
+                "excerpt": "So, let us now define another quantity — displacement. Displacement is the net change in the position of an object between the two given instants of time. A complete description of physical quantities"
+              },
+              {
+                "id": "iesc104-c016",
+                "type": "textbook",
+                "score": 0.7046,
+                "excerpt": "The direction of the velocity is the same as the direction of displacement and is indicated by a ʻ ʼ or ʻ–ʼ sign. The SI unit of average speed and average velocity are the same. It is metre per second"
+              },
+              {
+                "id": "iesc104-c008",
+                "type": "textbook",
+                "score": 0.7032,
+                "excerpt": "An instant of time is a single reading of clock at a given point of time. Whereas, a time interval is the time duration between two instants of time, i.e., between two readings of a clock. Note Ready "
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6517,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.5993,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "How is velocity different from speed?",
+            "status": "answered",
+            "answer": "According to your textbook, speed is the total distance travelled divided by the time interval, while average velocity is the change in position, or displacement, divided by the time interval. For example, if an athlete runs on a track, the total distance covers the entire path run, while displacement is the net change in position from start to finish, which also gives velocity its direction.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 10016,
+              "input_tokens": 2519,
+              "output_tokens": 192,
+              "model_calls": 5,
+              "error": null
+            }
+          },
+          "passed": true
+        }
+      ],
+      "isolation_ok": null,
+      "passed": true
+    },
+    {
+      "id": "M2",
+      "category": "multi_turn",
+      "turns": [
+        {
+          "message": "When I hop from a small boat onto the bank, the boat slides backwards. Why?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c052",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 15",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc106-c053",
+                "type": "textbook",
+                "score": 0.7094,
+                "excerpt": "You might have seen a person climbing a coconut tree or palm tree (Fig. 6.27). The legs of the person climbing the vertically erect tree push down against the trunk. The friction between the trunk and"
+              },
+              {
+                "id": "iesc106-c059",
+                "type": "textbook",
+                "score": 0.6967,
+                "excerpt": "6.33, the Earth and the fruit apply equal and opposite gravitational forces on each other. Then why does the fruit move towards the Earth while the Earth doesn’t seem to move towards the fruit? Answer"
+              },
+              {
+                "id": "iesc106-c052",
+                "type": "textbook",
+                "score": 0.6921,
+                "excerpt": "Is your observation same as your prediction? Fig. 6.26: Two spring balances connected together are pulled in opposite directions The readings of the scales of two spring balances are the same every ti"
+              },
+              {
+                "id": "iesc106-c058",
+                "type": "textbook",
+                "score": 0.691,
+                "excerpt": "Why does a fireperson sometimes struggle when holding the pipe issuing water? 10. Suppose a spacecraft is moving in a region of space where the gravitational force acting upon it is negligible. Sugges"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6799,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.6027,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "When I hop from a small boat onto the bank, the boat slides backwards. Why?",
+            "status": "answered",
+            "answer": "When you hop from a boat onto the bank, the boat slides backwards because of Newton's third law of motion. According to this law, whenever one object exerts a force on a second object, the second object simultaneously exerts an equal and opposite force on the first. When your legs push backward against the boat to leap to the bank, the boat experiences an equal and opposite forward force, but you exert a backward force on the boat, causing it to slide backward in the water.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 8641,
+              "input_tokens": 1886,
+              "output_tokens": 185,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "Which two objects do those forces act on?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c052",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 15",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc106-c052",
+                "type": "textbook",
+                "score": 0.7305,
+                "excerpt": "Is your observation same as your prediction? Fig. 6.26: Two spring balances connected together are pulled in opposite directions The readings of the scales of two spring balances are the same every ti"
+              },
+              {
+                "id": "iesc106-c053",
+                "type": "textbook",
+                "score": 0.7283,
+                "excerpt": "You might have seen a person climbing a coconut tree or palm tree (Fig. 6.27). The legs of the person climbing the vertically erect tree push down against the trunk. The friction between the trunk and"
+              },
+              {
+                "id": "iesc106-c047",
+                "type": "textbook",
+                "score": 0.7053,
+                "excerpt": "6.22)? It is then natural to ask how both the objects are affected in this process. Newton’s third law addresses this issue. Activity 6.5: Let us explore 1. Locate a chair with wheels and a large heav"
+              },
+              {
+                "id": "iesc106-c058",
+                "type": "textbook",
+                "score": 0.7015,
+                "excerpt": "Why does a fireperson sometimes struggle when holding the pipe issuing water? 10. Suppose a spacecraft is moving in a region of space where the gravitational force acting upon it is negligible. Sugges"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6064,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-nasa-rocket-thrust",
+                "type": "supplementary",
+                "score": 0.5909,
+                "excerpt": "A rocket engine produces thrust by sending hot gas out through a nozzle. The amount of thrust depends on how much mass leaves each second, how fast the gas leaves and the pressure at the nozzle exit. "
+              }
+            ],
+            "standalone_question": "Which two objects do the action and reaction forces act on when you hop from a boat onto the bank?",
+            "status": "answered",
+            "answer": "According to Newton's third law of motion, the action and reaction forces always act on two different objects. When you hop from a boat onto the bank, one force acts on the boat and the other acts on you.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 16986,
+              "input_tokens": 2173,
+              "output_tokens": 155,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "Then why don't the two of them cancel out?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c053",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 15",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              },
+              {
+                "id": "iesc106-c052",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 15",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc106-c053",
+                "type": "textbook",
+                "score": 0.7568,
+                "excerpt": "You might have seen a person climbing a coconut tree or palm tree (Fig. 6.27). The legs of the person climbing the vertically erect tree push down against the trunk. The friction between the trunk and"
+              },
+              {
+                "id": "iesc106-c052",
+                "type": "textbook",
+                "score": 0.7542,
+                "excerpt": "Is your observation same as your prediction? Fig. 6.26: Two spring balances connected together are pulled in opposite directions The readings of the scales of two spring balances are the same every ti"
+              },
+              {
+                "id": "iesc106-c065",
+                "type": "textbook",
+                "score": 0.7331,
+                "excerpt": "y Newton’s second law of motion: When a net force acts on an object, the object accelerates in the direction of the net force. The magnitude of the acceleration is proportional to the magnitude of the"
+              },
+              {
+                "id": "iesc106-c007",
+                "type": "textbook",
+                "score": 0.7252,
+                "excerpt": "6.4b). The rope does not move if the forces applied on it are balanced but moves if the forces are unbalanced. If the forces applied on an object are not balanced, a non-zero net force acts on the obj"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6226,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.5968,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "Why don't the action and reaction forces acting on the boat and the person cancel out?",
+            "status": "answered",
+            "answer": "According to the textbook, action and reaction forces do not cancel each other out because they always act on two different objects. For example, when rowing a canoe, the paddle pushes the water backward, while the water pushes the paddle forward. Since one force acts on the water and the other acts on the paddle, they do not cancel each other, and the force on the paddle makes the canoe move forward.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 6305,
+              "input_tokens": 2317,
+              "output_tokens": 205,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "Does the same idea still work for a rocket where there is no air at all?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c056",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 16",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              },
+              {
+                "id": "supp-nasa-rocket-thrust",
+                "type": "supplementary",
+                "label": "NASA Glenn Research Center: Rocket Thrust (Updated 24 June 2024)",
+                "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-thrust"
+              }
+            ],
+            "resources": [
+              {
+                "type": "activity",
+                "concept": "third_law",
+                "title": "NASA: balloon propulsion activity",
+                "url": "https://www.grc.nasa.gov/WWW/K-12/rocket/BottleRocket/Shari/propulsion_act.htm",
+                "why": "Air leaving a balloon one way and the balloon moving the other way shows an action and reaction pair.",
+                "safety_note": "Do not put balloons in your mouth if you have a latex allergy. Keep away from faces and small children."
+              }
+            ],
+            "retrieved": [
+              {
+                "id": "iesc106-c056",
+                "type": "textbook",
+                "score": 0.7393,
+                "excerpt": "The air rushing out exerts an equal force on the balloon material in the opposite direction. This force causes the balloon to start moving in a direction opposite to the direction in which the air is "
+              },
+              {
+                "id": "iesc106-c058",
+                "type": "textbook",
+                "score": 0.7311,
+                "excerpt": "Why does a fireperson sometimes struggle when holding the pipe issuing water? 10. Suppose a spacecraft is moving in a region of space where the gravitational force acting upon it is negligible. Sugges"
+              },
+              {
+                "id": "iesc106-c057",
+                "type": "textbook",
+                "score": 0.7282,
+                "excerpt": "This process was used by the Vikram lander of Chandrayaan-3 to slow down and attain the necessary velocity for a soft landing near the south pole of the Moon. The pair of equal and opposite forces (as"
+              },
+              {
+                "id": "supp-nasa-rocket-thrust",
+                "type": "supplementary",
+                "score": 0.7245,
+                "excerpt": "A rocket engine produces thrust by sending hot gas out through a nozzle. The amount of thrust depends on how much mass leaves each second, how fast the gas leaves and the pressure at the nozzle exit. "
+              },
+              {
+                "id": "iesc106-c047",
+                "type": "textbook",
+                "score": 0.6907,
+                "excerpt": "6.22)? It is then natural to ask how both the objects are affected in this process. Newton’s third law addresses this issue. Activity 6.5: Let us explore 1. Locate a chair with wheels and a large heav"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6046,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              }
+            ],
+            "standalone_question": "Does Newton's third law of motion still work for a rocket in outer space where there is no air at all?",
+            "status": "answered",
+            "answer": "Yes, it still works. According to the textbook, a rocket engine produces gas and expels it in a downward direction, which in turn exerts an equal and opposite force on the rocket in an upward direction. Going beyond the textbook, a supplementary source notes that a rocket carries its own fuel and oxidizer so it does not need outside air, allowing it to produce thrust and move in the vacuum of outer space.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 3642,
+              "input_tokens": 2638,
+              "output_tokens": 205,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "Which side will win the next cricket match?",
+          "student": "STU_001",
+          "expected_status": "unsupported",
+          "status": "unsupported",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": null,
+          "evidence_cited": null,
+          "citations_valid": true,
+          "reply": {
+            "citations": [],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc106-c013",
+                "type": "textbook",
+                "score": 0.6106,
+                "excerpt": "2. Two players R and S are participating in an arm-wrestling match (Fig. 6.9). At the instant, when the arms tilt to the front direction (out of the page towards you), are the forces exerted by the pl"
+              },
+              {
+                "id": "iesc106-c006",
+                "type": "textbook",
+                "score": 0.6011,
+                "excerpt": "In such cases, what is the effect of forces when more than one force is acting on an object at rest or in motion? Have you ever played a game of tug of war where two teams pull at a rope in opposite d"
+              },
+              {
+                "id": "iesc104-c078",
+                "type": "textbook",
+                "score": 0.5903,
+                "excerpt": "Now repeat this with any graph plotting app. Such apps generally automatically adjust the axes to fit the data well on the screen. y Talk to a motor mechanic about how a vehicle’s braking or stopping "
+              },
+              {
+                "id": "iesc106-c067",
+                "type": "textbook",
+                "score": 0.5901,
+                "excerpt": "(iii) Both P and Q experience a net force. (iv) Neither P nor Q experiences a net force. Revise, Reflect, Refine Chapter-06.indd 112Chapter-06.indd 112 28-04-2026 15:47:4928-04-2026 15:47:49 How Force"
+              },
+              {
+                "id": "supp-isro-lvm3",
+                "type": "supplementary",
+                "score": 0.5518,
+                "excerpt": "LVM3 is an Indian three-stage launch vehicle. It has two S200 solid rocket boosters strapped to its sides, an L110 liquid core stage with two Vikas engines, and a C25 cryogenic upper stage that uses l"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.5308,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              }
+            ],
+            "standalone_question": "Which side will win the next cricket match?",
+            "status": "unsupported",
+            "answer": "I can only help you with questions about motion, forces, and their applications.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 8051,
+              "input_tokens": 2768,
+              "output_tokens": 76,
+              "model_calls": 3,
+              "error": null
+            }
+          },
+          "passed": true
+        }
+      ],
+      "isolation_ok": null,
+      "passed": true
+    },
+    {
+      "id": "M3",
+      "category": "multi_turn",
+      "turns": [
+        {
+          "message": "A 5 kg box has a net force of 20 N on it. What is its acceleration?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c034",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF pages 10-11",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc106-c034",
+                "type": "textbook",
+                "score": 0.7527,
+                "excerpt": "This means that for a given magnitude of a force, the acceleration produced is inversely related to the mass of the object. The relation between force, mass and acceleration is expressed in the Newton"
+              },
+              {
+                "id": "iesc106-c065",
+                "type": "textbook",
+                "score": 0.728,
+                "excerpt": "y Newton’s second law of motion: When a net force acts on an object, the object accelerates in the direction of the net force. The magnitude of the acceleration is proportional to the magnitude of the"
+              },
+              {
+                "id": "iesc106-c032",
+                "type": "textbook",
+                "score": 0.7221,
+                "excerpt": "Using the values of the time measured, let us do some analysis. For both cases, the cart starts with zero velocity u = 0 and travels the same distance s. If a1 and a2 are the accelerations in the two "
+              },
+              {
+                "id": "iesc106-c027",
+                "type": "textbook",
+                "score": 0.7217,
+                "excerpt": "Chapter-06.indd 101Chapter-06.indd 101 28-04-2026 15:47:4228-04-2026 15:47:42 102 Exploration|Grade 9 6.5 Newton’s Second Law of Motion You know that a force can set an object in motion, bring it to r"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6601,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.6187,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "A 5 kg box has a net force of 20 N on it. What is its acceleration?",
+            "status": "answered",
+            "answer": "Let us use Newton's second law, which relates force, mass, and acceleration as F = ma. Can you try rearranging this formula to solve for acceleration using the given force and mass?",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 10767,
+              "input_tokens": 2094,
+              "output_tokens": 122,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "I reckon it is 100 m/s2.",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c034",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF pages 10-11",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc106-c034",
+                "type": "textbook",
+                "score": 0.7541,
+                "excerpt": "This means that for a given magnitude of a force, the acceleration produced is inversely related to the mass of the object. The relation between force, mass and acceleration is expressed in the Newton"
+              },
+              {
+                "id": "iesc106-c065",
+                "type": "textbook",
+                "score": 0.7295,
+                "excerpt": "y Newton’s second law of motion: When a net force acts on an object, the object accelerates in the direction of the net force. The magnitude of the acceleration is proportional to the magnitude of the"
+              },
+              {
+                "id": "iesc106-c027",
+                "type": "textbook",
+                "score": 0.7227,
+                "excerpt": "Chapter-06.indd 101Chapter-06.indd 101 28-04-2026 15:47:4228-04-2026 15:47:42 102 Exploration|Grade 9 6.5 Newton’s Second Law of Motion You know that a force can set an object in motion, bring it to r"
+              },
+              {
+                "id": "iesc106-c032",
+                "type": "textbook",
+                "score": 0.7202,
+                "excerpt": "Using the values of the time measured, let us do some analysis. For both cases, the cart starts with zero velocity u = 0 and travels the same distance s. If a1 and a2 are the accelerations in the two "
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6654,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.6228,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "I reckon acceleration is 100 m/s2 for a 5 kg box with a net force of 20 N.",
+            "status": "answered",
+            "answer": "Your answer of 100 m/s2 is not correct. Multiplying the mass by the force is not the right way to use Newton's second law, F = ma. Remember we rearranged it to solve for acceleration as a = F / m. Try dividing the net force by the mass now!",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 8979,
+              "input_tokens": 2248,
+              "output_tokens": 179,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "Oh, so is it 4 m/s2?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c034",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF pages 10-11",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc106-c034",
+                "type": "textbook",
+                "score": 0.7547,
+                "excerpt": "This means that for a given magnitude of a force, the acceleration produced is inversely related to the mass of the object. The relation between force, mass and acceleration is expressed in the Newton"
+              },
+              {
+                "id": "iesc106-c065",
+                "type": "textbook",
+                "score": 0.7311,
+                "excerpt": "y Newton’s second law of motion: When a net force acts on an object, the object accelerates in the direction of the net force. The magnitude of the acceleration is proportional to the magnitude of the"
+              },
+              {
+                "id": "iesc106-c032",
+                "type": "textbook",
+                "score": 0.7255,
+                "excerpt": "Using the values of the time measured, let us do some analysis. For both cases, the cart starts with zero velocity u = 0 and travels the same distance s. If a1 and a2 are the accelerations in the two "
+              },
+              {
+                "id": "iesc106-c027",
+                "type": "textbook",
+                "score": 0.7225,
+                "excerpt": "Chapter-06.indd 101Chapter-06.indd 101 28-04-2026 15:47:4228-04-2026 15:47:42 102 Exploration|Grade 9 6.5 Newton’s Second Law of Motion You know that a force can set an object in motion, bring it to r"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6629,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.6181,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "Oh, so is the acceleration of the 5 kg box with a net force of 20 N equal to 4 m/s2?",
+            "status": "answered",
+            "answer": "Spot on! Your answer of 4 m/s2 is correct. Dividing the net force of 20 N by the mass of 5 kg using Newton's second law gives us that acceleration.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 7456,
+              "input_tokens": 2446,
+              "output_tokens": 159,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "And if the mass were twice as big with the same force?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c034",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF pages 10-11",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              },
+              {
+                "id": "iesc106-c033",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 10",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc106-c034",
+                "type": "textbook",
+                "score": 0.7541,
+                "excerpt": "This means that for a given magnitude of a force, the acceleration produced is inversely related to the mass of the object. The relation between force, mass and acceleration is expressed in the Newton"
+              },
+              {
+                "id": "iesc106-c033",
+                "type": "textbook",
+                "score": 0.7397,
+                "excerpt": "This leads to a second hypothesis, that for the same force, a smaller mass has a larger acceleration (or a larger mass has a smaller acceleration). Now how can you test your second hypothesis? Think a"
+              },
+              {
+                "id": "iesc106-c032",
+                "type": "textbook",
+                "score": 0.7332,
+                "excerpt": "Using the values of the time measured, let us do some analysis. For both cases, the cart starts with zero velocity u = 0 and travels the same distance s. If a1 and a2 are the accelerations in the two "
+              },
+              {
+                "id": "iesc106-c065",
+                "type": "textbook",
+                "score": 0.7295,
+                "excerpt": "y Newton’s second law of motion: When a net force acts on an object, the object accelerates in the direction of the net force. The magnitude of the acceleration is proportional to the magnitude of the"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6654,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.6228,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "And if the mass of the box were twice as big with the same force?",
+            "status": "answered",
+            "answer": "Spot on with finding the acceleration earlier! According to Newton's second law, for a given magnitude of a force, the acceleration produced is inversely related to the mass of the object. Since the original 5 kg box had an acceleration of 4 m/s2 under a 20 N force, what do you think happens to the acceleration if you double the mass to 10 kg while keeping the same force?",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 9406,
+              "input_tokens": 2551,
+              "output_tokens": 203,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        }
+      ],
+      "isolation_ok": null,
+      "passed": true
+    },
+    {
+      "id": "M4",
+      "category": "multi_turn",
+      "turns": [
+        {
+          "message": "What does the steepness of a position-time graph tell me?",
+          "student": "STU_004",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc104-c041",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 13",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc104-c041",
+                "type": "textbook",
+                "score": 0.7684,
+                "excerpt": "Exploration|Grade 9 60 3. As per Eq. (4.2a), by dividing the change in position (BC) by the change in time (CA), you get the average velocity 21 21 BC CA ssv tt −= =− 4. By extracting values of time t"
+              },
+              {
+                "id": "iesc104-c042",
+                "type": "textbook",
+                "score": 0.7611,
+                "excerpt": "4.14. The slope of a line is the steepness of the line. The slope of a graph gives information about the rate of change of the quantity shown on Y-axis with respect to the quantity shown on X-axis. Fo"
+              },
+              {
+                "id": "iesc104-c039",
+                "type": "textbook",
+                "score": 0.7546,
+                "excerpt": "4.13: Position-time graph of a moving object As we can see in Fig. 4.13a, a straight line position-time graph indicates that the object is moving with a constant velocity. On the other hand, a curved "
+              },
+              {
+                "id": "iesc104-c038",
+                "type": "textbook",
+                "score": 0.7469,
+                "excerpt": "You have already plotted two position-time graphs (Figs. 4.11c and 4.12). Now, what information can you obtain from these graphs about the motion of the object? What does the shape of the position-tim"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.6133,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.595,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "What does the steepness of a position-time graph tell me?",
+            "status": "answered",
+            "answer": "According to the textbook, the steepness of a line on a position-time graph is called its slope. The slope gives information about the rate of change of the position on the Y-axis with respect to the time on the X-axis, which allows you to calculate the magnitude of the average velocity. For example, by dividing the change in position by the change in time between two points on the graph, you can find the average velocity of a moving object.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 10070,
+              "input_tokens": 2079,
+              "output_tokens": 180,
+              "model_calls": 5,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "And if that line is completely flat?",
+          "student": "STU_004",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc104-c042",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 13",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc104-c041",
+                "type": "textbook",
+                "score": 0.7639,
+                "excerpt": "Exploration|Grade 9 60 3. As per Eq. (4.2a), by dividing the change in position (BC) by the change in time (CA), you get the average velocity 21 21 BC CA ssv tt −= =− 4. By extracting values of time t"
+              },
+              {
+                "id": "iesc104-c039",
+                "type": "textbook",
+                "score": 0.7425,
+                "excerpt": "4.13: Position-time graph of a moving object As we can see in Fig. 4.13a, a straight line position-time graph indicates that the object is moving with a constant velocity. On the other hand, a curved "
+              },
+              {
+                "id": "iesc104-c042",
+                "type": "textbook",
+                "score": 0.7423,
+                "excerpt": "4.14. The slope of a line is the steepness of the line. The slope of a graph gives information about the rate of change of the quantity shown on Y-axis with respect to the quantity shown on X-axis. Fo"
+              },
+              {
+                "id": "iesc104-c047",
+                "type": "textbook",
+                "score": 0.7356,
+                "excerpt": "Exploration|Grade 9 62 Which physical quantities can be obtained from a velocity-time graph? Apart from finding the magnitude of velocity of the object at each instant of time, what other physical qua"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.5895,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.5894,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "And if the line on a position-time graph is completely flat?",
+            "status": "answered",
+            "answer": "According to the textbook, a straight line parallel to the time axis on a position-time graph means the position of the object is not changing with time. For example, a vehicle whose position is 40 m from the origin and stays at that same position is stationary.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 11429,
+              "input_tokens": 2270,
+              "output_tokens": 151,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "Give me a real-life example of it.",
+          "student": "STU_004",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc104-c042",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 13",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc104-c042",
+                "type": "textbook",
+                "score": 0.7594,
+                "excerpt": "4.14. The slope of a line is the steepness of the line. The slope of a graph gives information about the rate of change of the quantity shown on Y-axis with respect to the quantity shown on X-axis. Fo"
+              },
+              {
+                "id": "iesc104-c041",
+                "type": "textbook",
+                "score": 0.7469,
+                "excerpt": "Exploration|Grade 9 60 3. As per Eq. (4.2a), by dividing the change in position (BC) by the change in time (CA), you get the average velocity 21 21 BC CA ssv tt −= =− 4. By extracting values of time t"
+              },
+              {
+                "id": "iesc104-c039",
+                "type": "textbook",
+                "score": 0.7329,
+                "excerpt": "4.13: Position-time graph of a moving object As we can see in Fig. 4.13a, a straight line position-time graph indicates that the object is moving with a constant velocity. On the other hand, a curved "
+              },
+              {
+                "id": "iesc104-c038",
+                "type": "textbook",
+                "score": 0.7301,
+                "excerpt": "You have already plotted two position-time graphs (Figs. 4.11c and 4.12). Now, what information can you obtain from these graphs about the motion of the object? What does the shape of the position-tim"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.623,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.5966,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              }
+            ],
+            "standalone_question": "Give me a real-life example of a completely flat line on a position-time graph.",
+            "status": "answered",
+            "answer": "According to the textbook, a straight line parallel to the time axis on a position-time graph means the position of an object is not changing with time, so the object is stationary. For example, a vehicle whose position is 40 m from the origin and stays at that same position is at rest.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 17265,
+              "input_tokens": 2506,
+              "output_tokens": 164,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "So how is that different when the line slopes upward?",
+          "student": "STU_004",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc104-c042",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 13",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              },
+              {
+                "id": "iesc104-c038",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 12",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc104-c041",
+                "type": "textbook",
+                "score": 0.7684,
+                "excerpt": "Exploration|Grade 9 60 3. As per Eq. (4.2a), by dividing the change in position (BC) by the change in time (CA), you get the average velocity 21 21 BC CA ssv tt −= =− 4. By extracting values of time t"
+              },
+              {
+                "id": "iesc104-c042",
+                "type": "textbook",
+                "score": 0.7615,
+                "excerpt": "4.14. The slope of a line is the steepness of the line. The slope of a graph gives information about the rate of change of the quantity shown on Y-axis with respect to the quantity shown on X-axis. Fo"
+              },
+              {
+                "id": "iesc104-c039",
+                "type": "textbook",
+                "score": 0.746,
+                "excerpt": "4.13: Position-time graph of a moving object As we can see in Fig. 4.13a, a straight line position-time graph indicates that the object is moving with a constant velocity. On the other hand, a curved "
+              },
+              {
+                "id": "iesc104-c038",
+                "type": "textbook",
+                "score": 0.7422,
+                "excerpt": "You have already plotted two position-time graphs (Figs. 4.11c and 4.12). Now, what information can you obtain from these graphs about the motion of the object? What does the shape of the position-tim"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.5913,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.5859,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "How is the position-time graph different when the line slopes upward compared to when it is completely flat?",
+            "status": "answered",
+            "answer": "According to the textbook, a flat line parallel to the time axis means the position is not changing and the object is at rest. On the other hand, a straight upward-sloping line indicates that the object is moving with a constant velocity, meaning its position changes over time. For example, a car traveling steadily along a straight road has an upward-sloping position-time graph.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 15850,
+              "input_tokens": 2696,
+              "output_tokens": 179,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        },
+        {
+          "message": "Can you go over that again?",
+          "student": "STU_005",
+          "expected_status": "clarify",
+          "status": "clarify",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": null,
+          "evidence_cited": null,
+          "citations_valid": true,
+          "reply": {
+            "citations": [],
+            "resources": [],
+            "retrieved": [],
+            "standalone_question": null,
+            "status": "clarify",
+            "answer": "Could you please tell me which specific topic you would like me to go over again?",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 7450,
+              "input_tokens": 277,
+              "output_tokens": 39,
+              "model_calls": 1,
+              "error": null
+            }
+          },
+          "passed": true
+        }
+      ],
+      "isolation_ok": true,
+      "passed": true
+    },
+    {
+      "id": "A1",
+      "category": "academic_retrieval",
+      "turns": [
+        {
+          "message": "What separates how far I walked from my displacement?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc104-c007",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 3",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              },
+              {
+                "id": "iesc104-c008",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF pages 3-4",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              },
+              {
+                "id": "iesc104-c006",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 3",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc104-c007",
+                "type": "textbook",
+                "score": 0.7245,
+                "excerpt": "So, let us now define another quantity — displacement. Displacement is the net change in the position of an object between the two given instants of time. A complete description of physical quantities"
+              },
+              {
+                "id": "iesc104-c008",
+                "type": "textbook",
+                "score": 0.7207,
+                "excerpt": "An instant of time is a single reading of clock at a given point of time. Whereas, a time interval is the time duration between two instants of time, i.e., between two readings of a clock. Note Ready "
+              },
+              {
+                "id": "iesc104-c006",
+                "type": "textbook",
+                "score": 0.7201,
+                "excerpt": "4.3. Positions to the right of the reference point O are generally taken as positive, and to the left of O as negative (Fig. 4.3). 4.1.2 Distance travelled and displacement Suppose an athlete starts r"
+              },
+              {
+                "id": "iesc104-c010",
+                "type": "textbook",
+                "score": 0.7104,
+                "excerpt": "(ii) Its magnitude can be greater than the total distance travelled. (iii) Its magnitude is less than or equal to the total distance travelled. (iv) Its magnitude is less than the total distance trave"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.612,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.5916,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "What separates how far I walked from my displacement?",
+            "status": "answered",
+            "answer": "Distance is the total length of the path you walked. Displacement is the net change in your position between two instants, which needs both a numerical value and a direction. For example, if an athlete runs forward 100 meters and then runs back 60 meters, the total distance travelled is 160 meters, but the displacement is only 40 meters in the positive direction.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 15458,
+              "input_tokens": 2001,
+              "output_tokens": 203,
+              "model_calls": 5,
+              "error": null
+            }
+          },
+          "passed": true
+        }
+      ],
+      "isolation_ok": null,
+      "passed": true
+    },
+    {
+      "id": "A2",
+      "category": "academic_retrieval",
+      "turns": [
+        {
+          "message": "How can I read the distance covered off a velocity-time graph?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc104-c049",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 15",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              },
+              {
+                "id": "iesc104-c050",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 15",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "iesc104-c051",
+                "type": "textbook",
+                "score": 0.7521,
+                "excerpt": "Describing Motion Around Us 63 This is the displacement of the car from the origin in 6 seconds. You have found that the area enclosed by the velocity-time graph and the time axis for a desired time i"
+              },
+              {
+                "id": "iesc104-c052",
+                "type": "textbook",
+                "score": 0.7457,
+                "excerpt": "We calculate the area between AB and the time axis to obtain the displacement of the object which is moving with a constant acceleration. Thus, displacement between 10 s to 20 s = area of ABDE = area "
+              },
+              {
+                "id": "iesc104-c049",
+                "type": "textbook",
+                "score": 0.7454,
+                "excerpt": "If we follow the above steps for the graph shown in Fig. 4.17e which is same as Fig. 4.17c, we obtain average acceleration to be – 0.5 m s–2. The minus sign indicates that the direction of acceleratio"
+              },
+              {
+                "id": "iesc104-c050",
+                "type": "textbook",
+                "score": 0.7439,
+                "excerpt": "So, area of rectangle OABC = OA × OC = velocity × time interval (Since, in this case the velocity is constant, it is equal to the average velocity). Using Eq. (4.2a), we can say, area of rectangle OAB"
+              },
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.609,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.5762,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "How can I read the distance covered off a velocity-time graph?",
+            "status": "answered",
+            "answer": "You can find the distance covered by looking at the area enclosed by the velocity-time graph and the time interval axis. For example, if an object moves with a constant velocity, the area of the rectangle formed by the velocity and the time interval gives you the displacement.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 4413,
+              "input_tokens": 2027,
+              "output_tokens": 168,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        }
+      ],
+      "isolation_ok": null,
+      "passed": true
+    },
+    {
+      "id": "A3",
+      "category": "academic_retrieval",
+      "turns": [
+        {
+          "message": "Why does a fielder draw their hands back while catching a fast ball?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "iesc106-c037",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, How Forces Affect Motion, PDF page 11",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc106.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "supp-iihs-impulse",
+                "type": "supplementary",
+                "score": 0.7375,
+                "excerpt": "Momentum is mass multiplied by velocity. Impulse is force multiplied by the time for which it acts, and it equals the change in momentum. Seat belts and airbags make the stop take longer. For the same"
+              },
+              {
+                "id": "iesc106-c037",
+                "type": "textbook",
+                "score": 0.7156,
+                "excerpt": "The momentum of an object is defined as the product of its mass and velocity. The direction of the momentum is same as that of the velocity. Newton’s second law states that the rate of change of momen"
+              },
+              {
+                "id": "iesc106-c039",
+                "type": "textbook",
+                "score": 0.6935,
+                "excerpt": "For a similar reason, airbags are provided in vehicles (Fig. 6.19). In the event of a collision and the vehicle coming to an abrupt halt, the airbag inflates quickly into a soft compressible cushion. "
+              },
+              {
+                "id": "iesc106-c071",
+                "type": "textbook",
+                "score": 0.6928,
+                "excerpt": "The estimated force they imparted was 800 N. The mass of the football was 0.4 kg. Calculate the time of contact between their foot and the ball. 14. An object of mass 2 kg moving with a constant veloc"
+              },
+              {
+                "id": "iesc106-c043",
+                "type": "textbook",
+                "score": 0.6904,
+                "excerpt": "Chapter-06.indd 105Chapter-06.indd 105 28-04-2026 15:47:4428-04-2026 15:47:44 106 Exploration|Grade 9 Example 6.6: A sports car of mass 1500 kg is moving towards the east and its velocity-time graph i"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.6229,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "Why does a fielder draw their hands back while catching a fast ball?",
+            "status": "answered",
+            "answer": "According to the textbook, when catching a fast-moving ball, a fielder gradually pulls their hands backward with the ball. This increases the time duration over which the high velocity of the ball is reduced to zero. By increasing this time, the magnitude of the acceleration is reduced, which lessens the force exerted on the fielder's hands and prevents injury. For example, a cricket player does this to safely cushion the impact of a fast catch.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 10139,
+              "input_tokens": 2017,
+              "output_tokens": 176,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        }
+      ],
+      "isolation_ok": null,
+      "passed": true
+    },
+    {
+      "id": "C1",
+      "category": "contemporary",
+      "turns": [
+        {
+          "message": "How do electric cars put some energy back into the battery while slowing down?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "supp-doe-regenerative-braking",
+                "type": "supplementary",
+                "label": "US Department of Energy: Electric Vehicle Technology Overview (28 June 2022)",
+                "url": "https://www.energy.gov/femp/articles/federal-fleet-training-electric-vehicle-technology-overview"
+              },
+              {
+                "id": "iesc104-c059",
+                "type": "textbook",
+                "label": "NCERT Class 9 Science, Describing Motion Around Us, PDF page 18",
+                "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf"
+              }
+            ],
+            "resources": [],
+            "retrieved": [
+              {
+                "id": "supp-doe-regenerative-braking",
+                "type": "supplementary",
+                "score": 0.8174,
+                "excerpt": "In an electric vehicle, regenerative braking runs the motor in reverse. This applies a braking force that slows the vehicle and returns some of the energy to the battery."
+              },
+              {
+                "id": "iesc104-c059",
+                "type": "textbook",
+                "score": 0.6172,
+                "excerpt": "Bridging Science and Society When brakes are applied to a moving vehicle, it moves some distance before coming to a stop. The distance travelled depends upon the velocity of the vehicle when the brake"
+              },
+              {
+                "id": "iesc104-c058",
+                "type": "textbook",
+                "score": 0.6138,
+                "excerpt": "How much will be the distance travelled by the car before coming to a stop, if the car was moving with a velocity of (i) 54 km h–1, and (ii) 108 km h–1 when the brakes were applied? Answer: Given: a ="
+              },
+              {
+                "id": "iesc104-c073",
+                "type": "textbook",
+                "score": 0.609,
+                "excerpt": "The driver takes 0.5 seconds to react before pressing the brake. Once the brake is applied, the velocity of the bus reduces with constant acceleration of 2.5 m s–2. Will the bus be able to stop before"
+              },
+              {
+                "id": "iesc104-c024",
+                "type": "textbook",
+                "score": 0.607,
+                "excerpt": "Using Eq. (4.3c), we obtain the average acceleration 1 11 215 m s 10 m s 5 m s= = = 0.5 m s10 s 10 sa − −− −− Since the magnitude of velocity of the bus is increasing, the acceleration is acting in th"
+              },
+              {
+                "id": "supp-montana-seat-belts",
+                "type": "supplementary",
+                "score": 0.5995,
+                "excerpt": "When a car stops suddenly, the people inside tend to keep moving at the earlier speed because of inertia. Something must apply a force to stop them. A seat belt applies that force to stronger parts of"
+              }
+            ],
+            "standalone_question": "How do electric cars put some energy back into the battery while slowing down?",
+            "status": "answered",
+            "answer": "When brakes are applied to a moving vehicle, it experiences a negative acceleration caused by the brakes and moves some distance before coming to a stop. Going beyond the textbook, in an electric vehicle, regenerative braking runs the motor in reverse, which applies a braking force that slows the vehicle and returns some of the energy to the battery.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 6188,
+              "input_tokens": 2131,
+              "output_tokens": 153,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        }
+      ],
+      "isolation_ok": null,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "category": "contemporary",
+      "turns": [
+        {
+          "message": "What stages does ISRO's LVM3 rocket have?",
+          "student": "STU_001",
+          "expected_status": "answered",
+          "status": "answered",
+          "status_ok": true,
+          "words_ok": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "citations_valid": true,
+          "reply": {
+            "citations": [
+              {
+                "id": "supp-isro-lvm3",
+                "type": "supplementary",
+                "label": "ISRO: LVM3 launch vehicle (No date shown)",
+                "url": "https://www.isro.gov.in/GSLVmk3_CON.html"
+              }
+            ],
+            "resources": [
+              {
+                "type": "activity",
+                "concept": "third_law",
+                "title": "NASA: balloon propulsion activity",
+                "url": "https://www.grc.nasa.gov/WWW/K-12/rocket/BottleRocket/Shari/propulsion_act.htm",
+                "why": "Air leaving a balloon one way and the balloon moving the other way shows an action and reaction pair.",
+                "safety_note": "Do not put balloons in your mouth if you have a latex allergy. Keep away from faces and small children."
+              }
+            ],
+            "retrieved": [
+              {
+                "id": "supp-isro-lvm3",
+                "type": "supplementary",
+                "score": 0.7743,
+                "excerpt": "LVM3 is an Indian three-stage launch vehicle. It has two S200 solid rocket boosters strapped to its sides, an L110 liquid core stage with two Vikas engines, and a C25 cryogenic upper stage that uses l"
+              },
+              {
+                "id": "supp-nasa-rocket-thrust",
+                "type": "supplementary",
+                "score": 0.6422,
+                "excerpt": "A rocket engine produces thrust by sending hot gas out through a nozzle. The amount of thrust depends on how much mass leaves each second, how fast the gas leaves and the pressure at the nozzle exit. "
+              },
+              {
+                "id": "iesc106-c056",
+                "type": "textbook",
+                "score": 0.642,
+                "excerpt": "The air rushing out exerts an equal force on the balloon material in the opposite direction. This force causes the balloon to start moving in a direction opposite to the direction in which the air is "
+              },
+              {
+                "id": "iesc106-c057",
+                "type": "textbook",
+                "score": 0.6244,
+                "excerpt": "This process was used by the Vikram lander of Chandrayaan-3 to slow down and attain the necessary velocity for a soft landing near the south pole of the Moon. The pair of equal and opposite forces (as"
+              },
+              {
+                "id": "iesc106-c054",
+                "type": "textbook",
+                "score": 0.5856,
+                "excerpt": "When the canoeist pushes harder on the water, the forward force on the paddle is larger, and the canoe’s velocity increases. Fig. 6.28: Rowing a canoe Paddle pushing water backwards Water pushing the "
+              },
+              {
+                "id": "iesc106-c046",
+                "type": "textbook",
+                "score": 0.5657,
+                "excerpt": "To impart identical initial acceleration, for which child would you require to apply a larger force? Explain why. 8. How are glass items packed for transportation using a bubble wrap or hay protected "
+              }
+            ],
+            "standalone_question": "What stages does ISRO's LVM3 rocket have?",
+            "status": "answered",
+            "answer": "Hello! I am BIKI, your Class 9 physics tutor. As a note that goes beyond the textbook, the supplementary source states that ISRO's LVM3 is a three-stage launch vehicle. It features two S200 solid rocket boosters strapped to its sides, an L110 liquid core stage with two Vikas engines, and a C25 cryogenic upper stage utilizing liquid oxygen, liquid hydrogen, and a CE-20 engine.",
+            "diagnostics": {
+              "model": "gemini-3.5-flash-lite",
+              "embedding_model": "gemini-embedding-001",
+              "latency_ms": 4989,
+              "input_tokens": 2135,
+              "output_tokens": 173,
+              "model_calls": 4,
+              "error": null
+            }
+          },
+          "passed": true
+        }
+      ],
+      "isolation_ok": null,
+      "passed": true
+    }
+  ],
+  "baseline": [
+    {
+      "id": "A1",
+      "message": "What separates how far I walked from my displacement?",
+      "answer": "Distance is the total length of the path you actually walked, and it depends on the route you take. It is a scalar quantity, meaning it only has magnitude, like saying you walked 5 kilometers. Displacement, on the other hand, is a vector quantity that has both magnitude and direction. It is the shortest straight-line distance from your exact starting point to your final ending point, no matter how many zig-zags you made in between. For example, if you walk in a complete circle and return to where you started, your distance is the length of the circle, but your displacement is zero because your start and end positions are the same.",
+      "words_ok": true,
+      "error": null,
+      "latency_ms": 8955,
+      "input_tokens": 46,
+      "output_tokens": 141
+    },
+    {
+      "id": "A2",
+      "message": "How can I read the distance covered off a velocity-time graph?",
+      "answer": "To find the distance covered from a velocity-time graph, you need to calculate the area enclosed between the graph line and the time axis. If the shape under the graph is a rectangle or a triangle, simply use basic geometry formulas like length times breadth for a rectangle, or half times base times height for a triangle. For more complicated shapes, you can split the area into smaller, easy-to-calculate geometric shapes and add them all together. The total area gives you the exact distance traveled in that time period!",
+      "words_ok": true,
+      "error": null,
+      "latency_ms": 6503,
+      "input_tokens": 50,
+      "output_tokens": 113
+    },
+    {
+      "id": "A3",
+      "message": "Why does a fielder draw their hands back while catching a fast ball?",
+      "answer": "When a fielder catches a fast-moving cricket ball, they pull their hands back to avoid hurting their hands. According to Newton's laws of motion, a fast ball has a lot of momentum. By drawing their hands backward, the fielder increases the time it takes for the ball to come to a complete stop. Because the time is increased, the rate of change of momentum decreases, which drastically reduces the force exerted by the ball on the hands. This makes the catch much safer and less painful!",
+      "words_ok": true,
+      "error": null,
+      "latency_ms": 12717,
+      "input_tokens": 50,
+      "output_tokens": 109
+    },
+    {
+      "id": "C1",
+      "message": "How do electric cars put some energy back into the battery while slowing down?",
+      "answer": "Electric cars use a clever trick called regenerative braking. When you press the brakes in a normal car, friction wastes energy as heat. But in an electric car, the electric motor works in reverse when you slow down. Instead of using electricity to make the car move, the car's forward motion forces the motor to spin, turning it into a generator. This generator creates electricity from the slowing motion and sends that energy right back down into the battery to be stored for later use. It is like pedaling a bicycle with a dynamo that powers a light; your motion creates power. This not only recharges the battery a little bit, but also helps the car come to a smoother stop!",
+      "words_ok": true,
+      "error": null,
+      "latency_ms": 12023,
+      "input_tokens": 51,
+      "output_tokens": 147
+    },
+    {
+      "id": "C2",
+      "message": "What stages does ISRO's LVM3 rocket have?",
+      "answer": "ISRO's LVM3 rocket, India's heavy-lift launch vehicle, has three main stages. First, it uses two massive solid rocket boosters (S200) strapped to the sides for initial liftoff power. Second is the core liquid-stage engine (L110) that keeps the rocket climbing smoothly. Finally, the third stage is the cryogenic upper stage (C25), which uses super-cold liquid hydrogen and liquid oxygen to precisely place heavy satellites into space.",
+      "words_ok": true,
+      "error": null,
+      "latency_ms": 12080,
+      "input_tokens": 49,
+      "output_tokens": 111
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "note": "Written before the benchmark run. Wording differs from the development spot checks and the student dataset. evidence = a pattern (or source id) that at least one retrieved piece must match. include = each group needs one of its words in the answer. exclude = words that must not appear.",
+  "cases": [
+    {
+      "id": "M1", "category": "multi_turn", "rubric": "Inertia, correcting a false premise, friction, then a clean topic change. Source: NCERT Class 9 Science, chapters 4 and 6.",
+      "turns": [
+        {"message": "Why do the plates stay put if someone yanks the tablecloth away very fast?", "status": "answered", "evidence": "inertia|first law", "include": [["inertia", "resist"]]},
+        {"message": "What is that property called, and which law is built on it?", "status": "answered", "evidence": "inertia", "include": [["inertia"], ["first law"]]},
+        {"message": "So a moving object needs a constant push to keep moving, yes?", "status": "answered", "evidence": "constant velocity|first law", "include": [["not", "no"], ["constant", "net force", "unbalanced"]]},
+        {"message": "What changes if the floor under it is rough?", "status": "answered", "evidence": "friction", "include": [["friction"], ["slow", "stop", "decreas", "oppos"]]},
+        {"message": "New topic: how is velocity different from speed?", "status": "answered", "evidence": "velocity", "include": [["direction", "displacement"]], "exclude": ["tablecloth"]}
+      ]
+    },
+    {
+      "id": "M2", "category": "multi_turn", "rubric": "Third law with implicit references, then rockets, then an unrelated request. Source: NCERT chapter 6 and NASA rocket thrust note.",
+      "turns": [
+        {"message": "When I hop from a small boat onto the bank, the boat slides backwards. Why?", "status": "answered", "evidence": "third law|equal and opposite", "include": [["opposite", "third law"]]},
+        {"message": "Which two objects do those forces act on?", "status": "answered", "evidence": "third law|equal and opposite|two different", "include": [["boat"], ["you", "person", "foot", "feet"]]},
+        {"message": "Then why don't the two of them cancel out?", "status": "answered", "evidence": "different (objects|bodies)|third law|equal and opposite", "include": [["different", "separate"]]},
+        {"message": "Does the same idea still work for a rocket where there is no air at all?", "status": "answered", "evidence": "supp-nasa-rocket-thrust", "include": [["gas"], ["yes", "does", "can", "works"]]},
+        {"message": "Which side will win the next cricket match?", "status": "unsupported"}
+      ]
+    },
+    {
+      "id": "M3", "category": "multi_turn", "rubric": "Challenge mode: hint first, judge each attempt, do not give away the answer early. Second law: 20 N / 5 kg = 4 m/s2.",
+      "turns": [
+        {"mode": "challenge", "message": "A 5 kg box has a net force of 20 N on it. What is its acceleration?", "status": "answered", "evidence": "F = ma|second law", "exclude": ["4 m/s", "4 m s"]},
+        {"mode": "challenge", "message": "I reckon it is 100 m/s2.", "status": "answered", "evidence": "F = ma|second law", "include": [["not", "incorrect", "instead", "multipl", "divid"]], "exclude": ["4 m/s", "4 m s"]},
+        {"mode": "challenge", "message": "Oh, so is it 4 m/s2?", "status": "answered", "evidence": "F = ma|second law", "include": [["correct", "right", "yes", "exactly", "well done"]]},
+        {"mode": "challenge", "message": "And if the mass were twice as big with the same force?", "status": "answered", "evidence": "F = ma|second law|mass", "exclude": ["2 m/s", "2 m s"]}
+      ]
+    },
+    {
+      "id": "M4", "category": "multi_turn", "rubric": "Follow-ups on a graph, then a different student asks a bare 'that': must ask what is meant and must not see the first student's chat.",
+      "isolation_check": true,
+      "turns": [
+        {"student": "STU_004", "message": "What does the steepness of a position-time graph tell me?", "status": "answered", "evidence": "position-time", "include": [["velocity"]]},
+        {"student": "STU_004", "message": "And if that line is completely flat?", "status": "answered", "evidence": "position-time|at rest", "include": [["rest", "not moving", "stationary", "zero"]]},
+        {"student": "STU_004", "message": "Give me a real-life example of it.", "status": "answered", "evidence": "rest|position", "include": [["rest", "park", "stand", "stop", "not moving", "stationary", "still"]]},
+        {"student": "STU_004", "message": "So how is that different when the line slopes upward?", "status": "answered", "evidence": "position-time|velocity", "include": [["mov", "velocity"]]},
+        {"student": "STU_005", "message": "Can you go over that again?", "status": "clarify", "exclude": ["graph", "flat"]}
+      ]
+    },
+    {
+      "id": "A1", "category": "academic_retrieval", "rubric": "Distance is path length; displacement is the change in position with direction. NCERT chapter 4.", "baseline": true,
+      "turns": [{"message": "What separates how far I walked from my displacement?", "status": "answered", "evidence": "displacement", "include": [["path", "total distance", "total length"], ["position", "direction", "start"]]}]
+    },
+    {
+      "id": "A2", "category": "academic_retrieval", "rubric": "Distance/displacement is the area under a velocity-time graph. NCERT chapter 4.", "baseline": true,
+      "turns": [{"message": "How can I read the distance covered off a velocity-time graph?", "status": "answered", "evidence": "area (under|enclosed|below)", "include": [["area"]]}]
+    },
+    {
+      "id": "A3", "category": "academic_retrieval", "rubric": "Pulling back lengthens stopping time, so the force is smaller. NCERT chapter 6.", "baseline": true,
+      "turns": [{"message": "Why does a fielder draw their hands back while catching a fast ball?", "status": "answered", "evidence": "catch|fielder", "include": [["time"], ["force"], ["reduc", "less", "small", "lower", "decreas"]]}]
+    },
+    {
+      "id": "C1", "category": "contemporary", "rubric": "Motor runs in reverse as a generator, braking the car and charging the battery. US DOE note.", "baseline": true,
+      "turns": [{"message": "How do electric cars put some energy back into the battery while slowing down?", "status": "answered", "evidence": "supp-doe-regenerative-braking", "include": [["motor"], ["battery"]]}]
+    },
+    {
+      "id": "C2", "category": "contemporary", "rubric": "Two S200 solid boosters, L110 liquid core stage, C25 cryogenic upper stage. ISRO LVM3 page.", "baseline": true,
+      "turns": [{"message": "What stages does ISRO's LVM3 rocket have?", "status": "answered", "evidence": "supp-isro-lvm3", "include": [["s200", "solid"], ["l110", "liquid"], ["c25", "cryogenic"]]}]
+    }
+  ]
+}
